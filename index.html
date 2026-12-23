@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr" data-theme="petrol"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aso Hub</title>
+<html lang="tr" data-theme="petrol"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aso Hub</title><meta name="theme-color" content="#06151e"><link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
 :root{color-scheme:light;--bg:#f4f6fa;--paper:#fff;--ink:#202c3d;--muted:#617187;--border:#e0e5eb;--red:#922426;--blue:#164e87;--pale:#eef6ff;--accent:#153f70;--shadow:0 2px 8px #1728400a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input,select{font:inherit}button,summary{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #3187da;outline-offset:3px}a{color:var(--blue)}[hidden]{display:none!important}.container{width:min(100% - 32px,900px);margin-inline:auto}.hero{padding:34px 0 23px;background:var(--paper);border-bottom:1px solid var(--border)}h1{margin:0;font-size:clamp(1.7rem,4.5vw,2.45rem);color:#153554;letter-spacing:-.03em;line-height:1.18}.eyeline{color:var(--blue);font-weight:700;font-size:.9rem;margin-bottom:9px}.desc{color:var(--muted);margin:10px 0 0;max-width:60ch}.toolbar{position:sticky;top:0;z-index:5;background:#f4f6faf7;backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 0;box-shadow:var(--shadow)}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{padding:7px 13px;border:1px solid var(--border);background:var(--paper);border-radius:9px;color:#32455d;font-weight:600;font-size:.89rem}.tab[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}.filters{display:flex;gap:8px;margin-top:8px;align-items:center}.filters input,.filters select{padding:8px 11px;background:white;border:1px solid #cdd5e0;border-radius:8px;color:var(--ink);min-width:0;font-size:.93rem}.filters input{flex:1}.filters select{width:min(210px,30%)}.hide{border:1px solid #bcc9d9;background:white;border-radius:8px;padding:8px 11px;color:var(--accent);font-size:.9rem;font-weight:650;white-space:nowrap}.hide:hover,.tab:not([aria-pressed=true]):hover{background:#edf4fc}.info{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.9rem;padding-top:8px}.info button{background:none;border:0;color:var(--accent);font-weight:650;padding:0;font-size:.9rem}main{padding:24px 0 48px}section{scroll-margin-top:190px}.type-title{font-size:1.45rem;color:var(--red);margin:24px 0 12px;line-height:1.35;border-bottom:2px solid #d5dce5;padding:0 0 10px}.group-title{color:var(--blue);font-size:1.08rem;line-height:1.5;margin:20px 0 10px;font-weight:750}.question{padding:20px 22px;margin:0 0 14px;background:var(--paper);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow);scroll-margin-top:180px}.question h4{margin:0 0 10px;color:var(--red);font-size:1.05rem;line-height:1.55;font-weight:750}.stem{margin:8px 0 12px}.stem p{margin:6px 0}.choices{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:4px}.choices li{display:flex;gap:8px;padding:6px 10px;line-height:1.55;border-radius:7px;background:#f8f9fb}.letter{display:inline-flex;min-width:24px;flex-shrink:0;font-weight:700;color:#3d526c}.answer{border:1px solid #bfd2e8;border-radius:9px;margin-top:13px;overflow:hidden;background:var(--paper)}.answer summary{list-style:none;padding:11px 14px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:10px}.answer summary::-webkit-details-marker{display:none}.answer summary:hover{background:#f2f7fd}.answer summary::before{content:"+";font-size:1.2rem;line-height:1;display:grid;place-items:center;width:22px;height:22px;border:1px solid #bdd0e5;border-radius:50%}.answer[open] summary::before{content:"−"}.answer[open] summary{border-bottom:1px solid #d1e0ef;background:#eaf3fd}.answer:not([open]) .when-open,.answer[open] .when-closed{display:none}.answer-content{padding:15px 16px;background:#f4f8fd;color:#26384c}.answer-content p{margin:0 0 9px}.answer-content p:last-child{margin-bottom:0}.answer-content strong{color:#114b81}.answer-content .ref{font-size:.86rem;color:#536983}.answer-content ul{padding-left:20px;margin:9px 0 0}.answer-content li{margin:4px 0}.empty{text-align:center;background:var(--paper);border:1px dashed #b6c3d2;border-radius:12px;padding:30px;margin-top:25px;color:var(--muted)}footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);padding:20px 0 30px}
@@ -66,15 +66,97 @@
 .gate-message{min-height:2.4em;margin:10px 0 0;color:var(--blue);overflow-wrap:anywhere;font-size:.9rem}.gate-bottom{text-align:center;border-top:1px solid var(--border);padding-top:16px;margin-top:15px;color:var(--muted);font-size:.85rem}.gate-bottom a{color:var(--accent)}
 .session-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;padding-bottom:8px}.session-line span{overflow-wrap:anywhere}.session-line button{color:var(--accent);background:transparent;border:1px solid var(--border);padding:4px 10px;border-radius:7px;font-size:.84rem;font-weight:600}
 @media print{.gate,.session-line{display:none!important}}
-</style></head><body><section class="gate" id="gate"><div class="gate-card"><div class="gate-mark" aria-hidden="true">AH</div><h1>Aso Hub</h1><p class="gate-intro">Aso Hub'a hoş geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız.</p><form id="license-form"><label for="license-code">Kişisel erişim anahtarınız</label><input id="license-code" name="license" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Erişim anahtarınızı girin" maxlength="40"><button id="license-submit" class="gate-primary" type="submit">Sisteme giriş yap</button><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p></form><button id="retry-session" type="button" class="gate-primary" hidden>Oturumu tekrar kontrol et</button><div class="gate-bottom">İlk girişte kodunuz bu tarayıcıyla eşleşir.<br><a href="admin.html">Yönetici paneli</a></div></div></section><div id="study" hidden>
-<header class="hero"><div class="container hero-row"><div class="hero-copy"><div class="eyeline">Modül 5 • 190 soru</div><h1>Aso Hub</h1><p class="desc">Aso Hub'a Hoş Geldiniz Sadece Seçkin Kişiler Girebilir Şanslısınız</p></div><label class="theme-picker" for="theme-picker">Tema<select id="theme-picker" aria-label="Renk teması"><option value="petrol">Petrol</option><option value="fume">Füme</option><option value="okyanus">Okyanus</option><option value="adacayi">Adaçayı</option><option value="lavanta">Lavanta</option><option value="duman">Duman (açık mat)</option></select></label></div></header>
-<div class="toolbar"><div class="container"><div class="session-line"><span id="member-name"></span><button id="logout" type="button">Çıkış yap</button></div>
+
+/* Aso Hub V2 portal. Study themes remain independent from the portal. */
+:root{--hub-width:clamp(210px,17.6vw,294px);--hub-mobilebar:64px;--hub-base:#06151e;--hub-ink:#e8eef1;--hub-blue:#8bc6dc;--hub-edge:#386479}
+.hub{min-height:100svh;position:relative;color:var(--hub-ink);background:var(--hub-base)}
+.hub-rail{position:fixed;z-index:30;top:0;bottom:0;left:0;width:var(--hub-width);display:flex;flex-direction:column;padding:18px 12px 16px;background:linear-gradient(160deg,#04121a,#061923 70%,#04131c);border-right:1px solid #24576e;box-shadow:4px 0 22px #030c1255;overflow-y:auto}
+.hub-logo{width:clamp(100px,8vw,148px);height:auto;display:block;margin:0 auto 36px;mix-blend-mode:lighten}
+.hub-nav{display:grid;gap:8px}
+.hub-nav a,.hub-exit{min-height:56px;display:flex;align-items:center;gap:14px;padding:12px 16px;text-decoration:none;font-size:clamp(.93rem,1.2vw,1.12rem);color:#edf4f7;border:1px solid transparent;border-radius:10px;transition:background .18s,border-color .18s,transform .18s;line-height:1.25}
+.hub-nav a:hover,.hub-exit:hover{background:#143242;border-color:#28596e}
+.hub-nav a[aria-current="page"]{background:linear-gradient(110deg,#123746,#1b4b5b);border-color:#245569;box-shadow:inset 0 1px 0 #91c3d519;color:#fff}
+.hub-icon{width:26px;height:26px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.hub-rail-bottom{margin-top:auto;padding-top:14px}
+.hub-exit{width:100%;min-height:44px;background:transparent;color:#b9ccd5;font-size:.85rem;border-top:1px solid #173440;border-radius:0;text-align:left}
+.hub-exit .hub-icon{width:19px;height:19px}
+.hub-mobilebar,.hub-backdrop{display:none}
+.hub-content{margin-left:var(--hub-width);min-width:0;min-height:100svh}
+.hub-home{min-height:100svh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 70% 55%,#0e2a3a 0%,#06151e 73%);overflow:hidden}
+.hub-home picture{display:flex;align-items:center;justify-content:center;width:100%;height:100svh}
+.hub-home img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center}
+.hub-courses{min-height:100svh;padding:clamp(36px,7.4vw,108px) clamp(22px,4vw,64px);background:#071b27 url("assets/courses-bg.webp") center/cover no-repeat}
+.hub-heading{font:700 clamp(2rem,4.1vw,3.7rem)/1.16 Georgia,"Times New Roman",serif;color:#f1e9dd;letter-spacing:-.025em;text-shadow:0 2px 5px #0009;margin:0 0 36px;padding:0 0 19px;border-bottom:1px solid #77a9bf80}
+.course-list{display:grid;gap:14px;list-style:none;padding:0;margin:0}
+.course-link{position:relative;display:flex;align-items:center;gap:clamp(13px,3vw,38px);min-height:88px;padding:16px clamp(18px,2.4vw,36px);border-radius:26px;color:#eef4f6;text-decoration:none;background:linear-gradient(180deg,#254b5d 0%,#163646 38%,#0b2230 92%);border:1px solid #406275;box-shadow:inset 0 2px 1px #a5c5d76b,inset 0 -2px 2px #071820,0 9px 20px #0008;transition:transform .18s,box-shadow .18s,background .18s}
+.course-link:hover{transform:translateY(-2px);background:linear-gradient(180deg,#315d70,#1b4154 40%,#0b2535 94%);box-shadow:inset 0 2px 1px #c7e4f088,inset 0 -2px 2px #071820,0 13px 25px #0009}
+.course-link:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #04141e99,0 2px 5px #0006}
+.course-link .course-icon{width:44px;height:44px;color:#9bdbed;filter:drop-shadow(0 1px 2px #030e15)}
+.course-label{flex:1;min-width:0;display:grid;gap:1px;font-size:clamp(1.12rem,2.1vw,1.8rem);font-weight:500;line-height:1.3}
+.course-meta{font-size:.8rem;color:#b3cdd7;font-weight:400;letter-spacing:.01em}
+.course-link .course-arrow{width:24px;height:24px;color:#e9f5ff}
+.study-page{background:var(--bg);min-height:100svh;color:var(--ink);overflow:clip}
+.study-page .hero{padding-top:22px}
+.study-page .container{max-width:min(900px,100% - 32px)}
+.study-back{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:.87rem;text-decoration:none;margin-bottom:11px;font-weight:650}
+.study-back:hover{text-decoration:underline}
+.study-back .hub-icon{width:16px;height:16px}
+.study-page .session-line{justify-content:flex-start}
+.study-page .session-line #member-name{font-size:.84rem}
+.gate-mark:has(img){border:0;background:none;width:93px;height:61px}
+.gate-mark img{width:100%;height:auto;border-radius:5px}
+@media(max-width:1100px){
+  :root{--hub-width:260px}
+  .hub-mobilebar{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;position:sticky;top:0;z-index:20;height:var(--hub-mobilebar);padding:0 10px;background:#061721;border-bottom:1px solid #35596c;box-shadow:0 2px 14px #0004}
+  .hub-mobilebar .hub-logo{height:46px;width:auto;margin:0 auto}
+  .hub-mobilebar button{height:46px;width:46px;display:grid;place-items:center;color:#f5dfb8;background:none;border:0;border-radius:9px}
+  .hub-mobilebar button:hover{background:#1d3746}
+  .hub-mobilebar .hub-icon{width:27px;height:27px}
+  .hub-rail{width:min(var(--hub-width),85vw);transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility .22s;padding-top:22px}
+  .hub-rail .hub-logo{width:118px}
+  .hub-rail.open{transform:translateX(0);visibility:visible}
+  .hub-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:29;border:0;background:#000a}
+  .hub-content{margin-left:0;min-height:calc(100svh - var(--hub-mobilebar))}
+  .hub-home{min-height:calc(100svh - var(--hub-mobilebar))}
+  .hub-home picture{height:calc(100svh - var(--hub-mobilebar))}
+  .hub-courses,.study-page{min-height:calc(100svh - var(--hub-mobilebar))}
+  .study-page .toolbar{top:var(--hub-mobilebar)}
+}
+@media(min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  .hub-home{background:linear-gradient(90deg,#04131e38,#06151e18),url("assets/courses-bg.webp") center/cover no-repeat}
+  .hub-home img{width:auto;max-width:100%;mask-image:linear-gradient(90deg,transparent,#000 2.4%,#000 97.6%,transparent)}
+}
+@media(max-width:700px){
+  :root{--hub-mobilebar:60px}
+  .hub-courses{padding:30px 18px}
+  .hub-home{background:linear-gradient(180deg,#06151e,#0b2636 72%,#06151e)}
+  .hub-heading{font-size:2.25rem;padding-bottom:14px;margin-bottom:24px}
+  .course-link{border-radius:19px;min-height:79px;padding:13px 14px;gap:14px}
+  .course-link .course-icon{width:33px;height:33px}
+  .course-link .course-arrow{width:20px;height:20px}
+  .course-label{font-size:1.16rem}
+  .study-page .container{max-width:calc(100% - 24px)}
+  .study-page .hero{padding-top:18px}
+  .study-page .toolbar{position:static}
+}
+@media(prefers-reduced-motion:reduce){.hub-rail,.hub-nav a,.hub-exit,.course-link{transition:none}.course-link:hover{transform:none}}
+@media print{.hub-rail,.hub-mobilebar,.hub-backdrop,.hub-home,.hub-courses,.study-back{display:none!important}.hub-content{margin-left:0}.hub,.study-page{background:white;color:black}.study-page{overflow:visible}}
+</style></head><body><section class="gate" id="gate"><div class="gate-card"><div class="gate-mark" aria-hidden="true"><img src="assets/ah-logo.webp" alt=""></div><h1>Aso Hub</h1><p class="gate-intro">Aso Hub'a hoş geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız.</p><form id="license-form"><label for="license-code">Kişisel erişim anahtarınız</label><input id="license-code" name="license" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Erişim anahtarınızı girin" maxlength="40"><button id="license-submit" class="gate-primary" type="submit">Sisteme giriş yap</button><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p></form><button id="retry-session" type="button" class="gate-primary" hidden>Oturumu tekrar kontrol et</button><div class="gate-bottom">İlk girişte kodunuz bu tarayıcıyla eşleşir.<br><a href="admin.html">Yönetici paneli</a></div></div></section><div id="hub" class="hub" hidden>
+<div class="hub-mobilebar"><button id="hub-menu" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="hub-rail"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button><img class="hub-logo" src="assets/ah-logo.webp" alt="Aso Hub" width="127" height="81"><span></span></div>
+<button class="hub-backdrop" id="hub-backdrop" type="button" aria-label="Menüyü kapat" hidden></button>
+<aside id="hub-rail" class="hub-rail" aria-label="Aso Hub menüsü"><img class="hub-logo" src="assets/ah-logo.webp" alt="Aso Hub" width="127" height="81"><nav class="hub-nav" aria-label="Ana menü"><a id="nav-home" href="#anasayfa" aria-current="page"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10" /></svg><span>Ana Sayfa</span></a><a id="nav-courses" href="#derslerim"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5-10-5Zm4 2v6c3 3 9 3 12 0v-6M22 8v7" /></svg><span>Derslerim</span></a></nav><div class="hub-rail-bottom"><button class="hub-exit" id="logout" type="button"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5" /></svg><span>Çıkış yap</span></button></div></aside>
+<div class="hub-content">
+<section id="home-page" class="hub-home" aria-label="Ana sayfa"><picture><source media="(max-width: 1100px) and (orientation: portrait)" srcset="assets/home-mobile.webp"><img src="assets/home-desktop.webp" alt="Aso Hub’a Hoş Geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız. Bu irtifa herkese açık değil. Uçak bakım hangarında sökülmüş motor üzerinde bir teknisyen çalışıyor." width="1377" height="941" fetchpriority="high"></picture></section>
+<section id="courses-page" class="hub-courses" hidden aria-labelledby="courses-title"><h1 id="courses-title" class="hub-heading">Derslerim</h1><ul class="course-list"><li><a class="course-link" href="#dijital-sistemler-1"><svg class="hub-icon course-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="18" y="18" width="12" height="12" rx="1"/><path d="M17 12V5m7 7V5m7 7V5M17 36v7m7-7v7m7-7v7M12 17H5m7 7H5m7 7H5m31-14h7m-7 7h7m-7 7h7"/></svg><span class="course-label">Dijital Sistemler 1<span class="course-meta" id="course-count">190 soru</span></span><svg class="hub-icon course-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></a></li></ul></section>
+<div id="study" class="study-page" hidden>
+<header class="hero"><div class="container hero-row"><div class="hero-copy"><a class="study-back" href="#derslerim"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg> Derslerime dön</a><div id="study-eyeline" class="eyeline">190 soru</div><h1>Dijital Sistemler 1</h1><p class="desc">Önce kendin cevapla; her sorunun altındaki düğmeyle cevabını aç.</p></div><label class="theme-picker" for="theme-picker">Tema<select id="theme-picker" aria-label="Renk teması"><option value="petrol">Petrol</option><option value="fume">Füme</option><option value="okyanus">Okyanus</option><option value="adacayi">Adaçayı</option><option value="lavanta">Lavanta</option><option value="duman">Duman (açık mat)</option></select></label></div></header>
+<div class="toolbar"><div class="container"><div class="session-line"><span id="member-name"></span></div>
 <nav class="tabs" aria-label="Soru türü filtreleri"><button class="tab" data-filter="all" aria-pressed="true">Tümü · 190</button><button class="tab" data-filter="test" aria-pressed="false">Test · 85</button><button class="tab" data-filter="capraz" aria-pressed="false">Çapraz · 15</button><button class="tab" data-filter="klasik" aria-pressed="false">Klasik · 60</button><button class="tab" data-filter="bosluk" aria-pressed="false">Boşluk doldurma · 30</button></nav>
 <div class="filters"><input type="search" id="search" placeholder="Soru veya anahtar kelime ara…" aria-label="Sorularda ara"><select id="topic-filter" aria-label="Konu seç"><option value="all">Tüm konular</option><option value="ESD">5.12 ESD</option><option value="Yazilim">5.13 Yazılım yönetimi</option><option value="EMC">5.14 EMC</option><option value="Tipik">5.15 Uçak sistemleri</option></select><button class="hide" id="hide-all">Tüm cevapları gizle</button></div>
 <div class="shuffle-controls" aria-label="Soru havuzu sıralaması"><button class="shuffle-primary" id="shuffle-pool" type="button">Havuzu karıştır</button><button class="shuffle-secondary" id="reset-order" type="button" disabled>Karıştırmayı iptal et</button><span class="shuffle-scope" id="shuffle-scope">Her tür ve şıkları kendi içinde karışır</span></div><div class="info"><span id="status" role="status" aria-live="polite">190 soru gösteriliyor • 0 cevap açık</span><button id="top" type="button">Başa dön</button></div></div></div>
 <main class="container" id="bank"></main>
 <footer><div class="container"><strong style="color:var(--accent)">Aso Hub — Seçkinlerin kalkış noktası. ✈️</strong><br>Bilgi yakıtımız, başarı rotamız.<details style="margin-top:12px"><summary style="font-size:.85rem">Kaynak ve hak bilgisi</summary><div style="margin-top:6px">Kaynak: Prof. Dr. Yıldırım Kemal Yıllıkçı • İstanbul Gelişim Üniversitesi, Uçak Bakım ve Onarım<br>© 2026 YILDIRIM KEMAL / İGÜ. Eğitim amaçlıdır. Kaynak metinlerin hakları ilgili kurumlara aittir.</div></details></div></footer>
-</div><script>
+</div></div></div><script>
 'use strict';
 function initStudy(){
 
@@ -220,7 +302,38 @@ const $=s=>document.querySelector(s);
 
 const DEVICE_KEY='aso-hub-device-v1', SESSION_KEY='aso-hub-license-v1';
 let activeLicense=null, monitor=null, verifying=false;
-const gateEl=$('#gate'),study=$('#study'),msg=$('#gate-message'),form=$('#license-form'),submit=$('#license-submit');
+const gateEl=$('#gate'),study=$('#study'),hub=$('#hub'),msg=$('#gate-message'),form=$('#license-form'),submit=$('#license-submit');
+const routes={anasayfa:$('#home-page'),derslerim:$('#courses-page'),'dijital-sistemler-1':study};
+const rail=$('#hub-rail'),menuButton=$('#hub-menu'),backdrop=$('#hub-backdrop');
+const mobileLayout=window.matchMedia('(max-width: 1100px)');
+function closeMenu(restoreFocus=false){
+  const wasOpen=rail.classList.contains('open');
+  rail.classList.remove('open');backdrop.hidden=true;
+  menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Menüyü aç');
+  if(restoreFocus&&wasOpen&&mobileLayout.matches)menuButton.focus();
+}
+function openMenu(){
+  if(!mobileLayout.matches)return;
+  rail.classList.add('open');backdrop.hidden=false;
+  menuButton.setAttribute('aria-expanded','true');menuButton.setAttribute('aria-label','Menüyü kapat');
+  (rail.querySelector('[aria-current="page"]')||rail.querySelector('a')).focus();
+}
+menuButton.addEventListener('click',()=>rail.classList.contains('open')?closeMenu(true):openMenu());
+backdrop.addEventListener('click',()=>closeMenu(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('open'))closeMenu(true);if(e.key==='Tab'&&rail.classList.contains('open')&&mobileLayout.matches){const focusable=[...rail.querySelectorAll('a,button')];const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+mobileLayout.addEventListener('change',()=>closeMenu());
+function showHubRoute(){
+  if(hub.hidden)return;
+  let page=location.hash.slice(1);
+  if(!Object.prototype.hasOwnProperty.call(routes,page))page='anasayfa';
+  for(const [key,element] of Object.entries(routes))element.hidden=key!==page;
+  for(const [link,active] of [[$('#nav-home'),page==='anasayfa'],[$('#nav-courses'),page!=='anasayfa']]){if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
+  document.title=page==='dijital-sistemler-1'?'Dijital Sistemler 1 | Aso Hub':page==='derslerim'?'Derslerim | Aso Hub':'Aso Hub';
+  closeMenu(true);window.scrollTo({top:0,behavior:'auto'});
+}
+window.addEventListener('hashchange',showHubRoute);
+rail.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)closeMenu(true)}));
+
 const setMsg=s=>{msg.textContent=s};
 const temporary=r=>r==='maintenance'||r==='paused'||r==='not_ready';
 function reasonText(r){return ({maintenance:'Aso Hub geçici bakım modunda. Daha sonra tekrar deneyin.',paused:'Lisansınız yönetici tarafından geçici olarak askıya alındı.',bound:'Bu anahtar başka bir tarayıcıyla eşleşmiş. Yöneticiye başvurun.',not_ready:'Soru havuzu hazırlanıyor. Daha sonra tekrar deneyin.'})[r]||'Anahtar geçersiz, iptal edilmiş veya süresi dolmuş.';}
@@ -238,7 +351,7 @@ function lock(note,keep=false){
  clearInterval(monitor); activeLicense=null;
  if(!keep){try{localStorage.removeItem(SESSION_KEY)}catch{}}
  $('#retry-session').hidden=!keep;
- study.hidden=true;$('#bank').replaceChildren();gateEl.hidden=false;form.reset();setMsg(note);
+ closeMenu();hub.hidden=true;study.hidden=true;$('#bank').replaceChildren();gateEl.hidden=false;document.title='Aso Hub';form.reset();setMsg(note);
 }
 function lockAndReload(note,keep=false){
  try{sessionStorage.setItem('aso-notice',note)}catch{}
@@ -252,7 +365,8 @@ async function loadStudy(id,device){
  $('#member-name').textContent='Oturum: '+data.label;
  initStudy();
  activeLicense={id,device};localStorage.setItem(SESSION_KEY,id);
- gateEl.hidden=true;study.hidden=false;form.reset();setMsg('');monitor=setInterval(verifySession,60000);
+ const questionCount=$('#bank').querySelectorAll('.question').length;$('#course-count').textContent=questionCount+' soru';$('#study-eyeline').textContent=questionCount+' soru';
+ gateEl.hidden=true;hub.hidden=false;showHubRoute();form.reset();setMsg('');monitor=setInterval(verifySession,60000);
  return data;
 }
 async function verifySession(){
@@ -277,7 +391,7 @@ form.addEventListener('submit',async e=>{
  }catch(e){setMsg('Giriş yapılamadı. İnternet bağlantınızı ve tarayıcı depolama ayarlarını kontrol edin.')}
  finally{submit.disabled=false}
 });
-$('#logout').addEventListener('click',()=>lockAndReload('Güvenli çıkış yapıldı.'));
+$('#logout').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);lockAndReload('Güvenli çıkış yapıldı.')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifySession()});
 window.addEventListener('pageshow',e=>{if(e.persisted)verifySession()});
 (async()=>{
