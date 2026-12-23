@@ -1,0 +1,78 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Aso Hub | Yönetim</title>
+<style>
+:root{color-scheme:dark;--bg:#273842;--card:#324752;--field:#293e48;--border:#516b75;--ink:#edf4f2;--muted:#b2c9cc;--accent:#9ce0dd;--button:#33727a;--danger:#eab1b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent)}[hidden]{display:none!important}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.wrap{width:min(100% - 32px,1080px);margin:0 auto}.bar{border-bottom:1px solid var(--border);padding:16px 0}.bar>.wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.22rem;font-weight:800;letter-spacing:-.04em}.mark{display:inline-grid;place-items:center;background:var(--field);border:1px solid var(--border);width:40px;height:40px;border-radius:10px;color:var(--accent);margin-right:9px;font-size:17px}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 12px 28px #15263022}.login{max-width:420px;margin:8vh auto}.login h1{margin:0 0 6px}h2{font-size:1.16rem;margin:0 0 12px}p{margin:0 0 12px}.muted{color:var(--muted)}label{display:block;font-size:.9rem;font-weight:650;margin:12px 0 6px}input{width:100%;background:var(--field);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:10px}input::placeholder{color:var(--muted)}button{background:var(--field);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-weight:650}.primary{background:var(--button);color:#fff;border-color:#75a8ad}.login .primary{width:100%;margin:16px 0 8px}.danger{color:var(--danger)}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 16px}.heading h1{margin:0;font-size:1.85rem;letter-spacing:-.04em}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{padding:16px 20px}.stat strong{display:block;font-size:1.7rem;color:var(--accent)}.columns{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}#create .primary{margin-top:16px;width:100%}.notice{color:var(--accent);min-height:1.6em;margin-top:10px;overflow-wrap:anywhere}.code-box{padding:14px;background:var(--field);border:1px solid var(--accent);border-radius:10px;margin-top:15px}.code-box code{display:block;white-space:normal;overflow-wrap:anywhere;margin:8px 0;color:var(--accent);font-size:1.02rem}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;min-width:590px;font-size:.86rem}th,td{padding:12px 8px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-size:.8rem}td:first-child{font-weight:700;overflow-wrap:anywhere;max-width:160px}.pill{display:inline-block;border-radius:6px;padding:3px 7px;background:#233b40;color:#a6e0b9;font-size:.8rem}.pill.off{color:var(--danger);background:#443b42}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{font-size:.8rem;padding:5px 8px}.empty{padding:24px 4px;color:var(--muted);text-align:center}.foot{padding:20px 0 30px;text-align:center;color:var(--muted);font-size:.85rem}@media(max-width:760px){.columns{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:12px}.stat strong{font-size:1.4rem}.panel{padding:16px}.bar{padding:10px 0}}
+</style></head><body>
+<header class="bar"><div class="wrap"><div class="brand"><span class="mark">AH</span>Aso Hub</div><a href="./">Soru havuzuna dön</a></div></header>
+<main class="wrap"><section id="login" class="panel login"><h1>Yönetici girişi</h1><p class="muted">Yalnızca yetkilendirilmiş yöneticiler.</p><form id="login-form"><label for="email">E-posta</label><input id="email" type="email" autocomplete="username" required><label for="password">Şifre</label><input id="password" type="password" autocomplete="current-password" required><button id="sign-in" class="primary" type="submit">Giriş yap</button><p id="login-notice" role="status" class="notice"></p></form></section>
+<section id="dashboard" hidden><div class="heading"><div><h1>Lisans yönetimi</h1><p class="muted" id="admin-email"></p></div><div><button id="refresh" type="button">Yenile</button> <button id="admin-logout" type="button">Çıkış</button></div></div>
+<div class="stats"><div class="panel stat"><span class="muted">Toplam lisans</span><strong id="total">0</strong></div><div class="panel stat"><span class="muted">Etkin</span><strong id="enabled">0</strong></div><div class="panel stat"><span class="muted">Eşleşmiş</span><strong id="bound">0</strong></div></div>
+<div class="columns"><section class="panel"><h2>Yeni lisans</h2><form id="create"><label for="label">Kullanıcı adı / etiket</label><input id="label" maxlength="120" placeholder="Örn. Ahmet" required><label for="expiry">Geçerlilik bitişi (isteğe bağlı)</label><input id="expiry" type="datetime-local"><button type="submit" class="primary" id="make-code">Lisans oluştur</button></form><div id="new-code" class="code-box" hidden><strong>Yeni erişim anahtarı</strong><code id="code-value"></code><button id="copy-code" type="button">Kopyala</button><p class="muted" style="margin:9px 0 0">Bu anahtar yalnızca burada gösterilir. Güvenli biçimde paylaş.</p></div><p id="action-notice" class="notice" role="status"></p></section>
+<section class="panel"><h2>Kullanıcı lisansları</h2><div class="table-wrap"><table><thead><tr><th>Kullanıcı</th><th>Durum</th><th>Son giriş</th><th>Bitiş</th><th>İşlemler</th></tr></thead><tbody id="rows"></tbody></table><div id="no-rows" class="empty" hidden>Henüz lisans oluşturulmadı.</div></div></section></div>
+<footer class="foot">Aso Hub — Seçkinlerin kalkış noktası.</footer></section></main>
+<script>'use strict';
+const API_URL="https://fhgbtqgjsiqpeipnbanv.supabase.co", API_KEY="sb_publishable_uA-j9GrLnOolX-AI3usEWQ_F8wfbIYW";
+async function api(path,params={},token=null){
+ const response=await fetch(API_URL+path,{method:'POST',headers:{'Content-Type':'application/json','apikey':API_KEY,...(token?{'Authorization':'Bearer '+token}:{})},body:JSON.stringify(params),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+ let data;try{data=await response.json()}catch{data=null}
+ if(!response.ok){throw new Error(response.status===401||response.status===403?'Yetki veya oturum geçersiz.':'Sunucu isteği tamamlanamadı ('+response.status+').')}
+ return data;
+}
+const rpc=(name,params,token=null)=>api('/rest/v1/rpc/'+name,params,token);
+function formatCode(v){return v.toUpperCase().match(/.{1,8}/g)?.join('-')||'';}
+const $=s=>document.querySelector(s);
+
+let session=null,licenses=[],busy=false;
+const login=$('#login'),dashboard=$('#dashboard'),loginMsg=$('#login-notice'),notice=$('#action-notice');
+const params=(p_action,p_id=null,p_label=null,p_expires_at=null)=>({p_action,p_id,p_label,p_expires_at});
+async function getToken(){
+ if(!session)throw new Error('Oturum yok.');
+ if(Date.now()>=session.expires-30000){
+  const data=await api('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token});
+  session={access_token:data.access_token,refresh_token:data.refresh_token,expires:Date.now()+Number(data.expires_in)*1000};
+ }
+ return session.access_token;
+}
+async function adminAction(action,id=null,label=null,exp=null){return rpc('aso_admin',params(action,id,label,exp),await getToken())}
+const formatDate=v=>v?new Date(v).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}):'—';
+const valid=l=>!l.revoked&&(!l.expires_at||Date.parse(l.expires_at)>Date.now());
+function showCode(code){$('#code-value').textContent=formatCode(code);$('#new-code').hidden=false;}
+function hideCode(){$('#new-code').hidden=true;$('#code-value').textContent=''}
+function td(row,text){const c=document.createElement('td');c.textContent=text;row.append(c);return c}
+function render(){
+ $('#total').textContent=licenses.length;$('#enabled').textContent=licenses.filter(valid).length;$('#bound').textContent=licenses.filter(l=>valid(l)&&l.bound).length;
+ const rows=$('#rows');rows.replaceChildren();$('#no-rows').hidden=licenses.length>0;
+ for(const l of licenses){
+  const r=document.createElement('tr');td(r,l.label);const p=document.createElement('span');p.className='pill'+(valid(l)?'':' off');p.textContent=l.revoked?'İptal':(!valid(l)?'Süresi doldu':l.bound?'Eşleşmiş':'Hazır');const status=td(r,'');status.append(p);
+  td(r,formatDate(l.last_seen));td(r,formatDate(l.expires_at));const a=td(r,'');a.className='actions';
+  if(valid(l)){for(const [action,text] of [['reset','Cihaz sıfırla'],['revoke','İptal et']]){const b=document.createElement('button');b.type='button';b.textContent=text;if(action==='revoke')b.className='danger';b.addEventListener('click',()=>mutate(action,l));a.append(b)}}else a.textContent='—';
+  rows.append(r);
+ }
+}
+async function refresh(){const r=await adminAction('list');if(!r?.ok||!Array.isArray(r.licenses))throw new Error('Liste alınamadı.');licenses=r.licenses;render();}
+async function mutate(action,l){
+ if(busy)return;
+ if(!confirm(action==='reset'?'Bu lisansın önceki erişim anahtarı ve cihazı geçersiz olacak. Yeni kod oluşturulsun mu?':'Bu kişinin erişimi iptal edilsin mi?'))return;
+ busy=true;hideCode();notice.textContent='İşleniyor…';
+ try{const result=await adminAction(action,l.id);if(!result?.ok)throw new Error('İşlem tamamlanamadı.');if(result.code)showCode(result.code);notice.textContent=action==='reset'?'Cihaz sıfırlandı ve yeni anahtar oluşturuldu.':'Lisans iptal edildi.';await refresh()}catch(e){notice.textContent='İşlem tamamlanamadı. Oturumunuzu kontrol edin.'}finally{busy=false}
+}
+$('#login-form').addEventListener('submit',async e=>{
+ e.preventDefault();$('#sign-in').disabled=true;loginMsg.textContent='Oturum açılıyor…';
+ try{
+  const email=$('#email').value.trim();const data=await api('/auth/v1/token?grant_type=password',{email,password:$('#password').value});
+  if(!data?.access_token)throw new Error('Giriş yapılamadı.');
+  session={access_token:data.access_token,refresh_token:data.refresh_token,expires:Date.now()+Number(data.expires_in)*1000};
+  await refresh();$('#admin-email').textContent=email;$('#login-form').reset();loginMsg.textContent='';login.hidden=true;dashboard.hidden=false;
+ }catch(e){session=null;$('#password').value='';loginMsg.textContent='Giriş yapılamadı. E-posta, şifre ve yönetici yetkisini kontrol edin.'}finally{$('#sign-in').disabled=false}
+});
+$('#create').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;busy=true;$('#make-code').disabled=true;hideCode();notice.textContent='Lisans oluşturuluyor…';
+ try{const expiry=$('#expiry').value;const exp=expiry?new Date(expiry).toISOString():null;if(exp&&Date.parse(exp)<=Date.now())throw new Error('Gelecekte bir bitiş tarihi seçin.');
+ const r=await adminAction('create',null,$('#label').value.trim(),exp);if(!r?.ok||!r.code)throw new Error('Oluşturulamadı.');
+ showCode(r.code);$('#create').reset();notice.textContent='Lisans oluşturuldu.';await refresh();
+ }catch(e){notice.textContent='Lisans oluşturulamadı. Bilgileri kontrol edin.'}finally{busy=false;$('#make-code').disabled=false}
+});
+$('#copy-code').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#code-value').textContent);notice.textContent='Anahtar kopyalandı.'}catch{notice.textContent='Kodu seçip manuel kopyalayabilirsin.'}});
+$('#refresh').addEventListener('click',async()=>{try{await refresh();notice.textContent='Liste güncellendi.'}catch{notice.textContent='Oturum doğrulanamadı. Tekrar giriş yapın.'}});
+$('#admin-logout').addEventListener('click',async()=>{try{if(session)await api('/auth/v1/logout?scope=local',{},session.access_token)}catch{}finally{session=null;licenses=[];hideCode();$('#rows').replaceChildren();dashboard.hidden=true;login.hidden=false;loginMsg.textContent='Çıkış yapıldı.'}});
+</script></body></html>
