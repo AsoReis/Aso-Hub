@@ -66,7 +66,7 @@
 .gate-message{min-height:2.4em;margin:10px 0 0;color:var(--blue);overflow-wrap:anywhere;font-size:.9rem}.gate-bottom{text-align:center;border-top:1px solid var(--border);padding-top:16px;margin-top:15px;color:var(--muted);font-size:.85rem}.gate-bottom a{color:var(--accent)}
 .session-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;padding-bottom:8px}.session-line span{overflow-wrap:anywhere}.session-line button{color:var(--accent);background:transparent;border:1px solid var(--border);padding:4px 10px;border-radius:7px;font-size:.84rem;font-weight:600}
 @media print{.gate,.session-line{display:none!important}}
-</style></head><body><section class="gate" id="gate"><div class="gate-card"><div class="gate-mark" aria-hidden="true">AH</div><h1>Aso Hub</h1><p class="gate-intro">Aso Hub'a hoş geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız.</p><form id="license-form"><label for="license-code">Kişisel erişim anahtarınız</label><input id="license-code" name="license" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Erişim anahtarınızı girin" maxlength="40"><button id="license-submit" class="gate-primary" type="submit">Sisteme giriş yap</button><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p></form><div class="gate-bottom">İlk girişte kodunuz bu tarayıcıyla eşleşir.<br><a href="admin.html">Yönetici paneli</a></div></div></section><div id="study" hidden>
+</style></head><body><section class="gate" id="gate"><div class="gate-card"><div class="gate-mark" aria-hidden="true">AH</div><h1>Aso Hub</h1><p class="gate-intro">Aso Hub'a hoş geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız.</p><form id="license-form"><label for="license-code">Kişisel erişim anahtarınız</label><input id="license-code" name="license" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Erişim anahtarınızı girin" maxlength="40"><button id="license-submit" class="gate-primary" type="submit">Sisteme giriş yap</button><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p></form><button id="retry-session" type="button" class="gate-primary" hidden>Oturumu tekrar kontrol et</button><div class="gate-bottom">İlk girişte kodunuz bu tarayıcıyla eşleşir.<br><a href="admin.html">Yönetici paneli</a></div></div></section><div id="study" hidden>
 <header class="hero"><div class="container hero-row"><div class="hero-copy"><div class="eyeline">Modül 5 • 190 soru</div><h1>Aso Hub</h1><p class="desc">Aso Hub'a Hoş Geldiniz Sadece Seçkin Kişiler Girebilir Şanslısınız</p></div><label class="theme-picker" for="theme-picker">Tema<select id="theme-picker" aria-label="Renk teması"><option value="petrol">Petrol</option><option value="fume">Füme</option><option value="okyanus">Okyanus</option><option value="adacayi">Adaçayı</option><option value="lavanta">Lavanta</option><option value="duman">Duman (açık mat)</option></select></label></div></header>
 <div class="toolbar"><div class="container"><div class="session-line"><span id="member-name"></span><button id="logout" type="button">Çıkış yap</button></div>
 <nav class="tabs" aria-label="Soru türü filtreleri"><button class="tab" data-filter="all" aria-pressed="true">Tümü · 190</button><button class="tab" data-filter="test" aria-pressed="false">Test · 85</button><button class="tab" data-filter="capraz" aria-pressed="false">Çapraz · 15</button><button class="tab" data-filter="klasik" aria-pressed="false">Klasik · 60</button><button class="tab" data-filter="bosluk" aria-pressed="false">Boşluk doldurma · 30</button></nav>
@@ -222,6 +222,9 @@ const DEVICE_KEY='aso-hub-device-v1', SESSION_KEY='aso-hub-license-v1';
 let activeLicense=null, monitor=null, verifying=false;
 const gateEl=$('#gate'),study=$('#study'),msg=$('#gate-message'),form=$('#license-form'),submit=$('#license-submit');
 const setMsg=s=>{msg.textContent=s};
+const temporary=r=>r==='maintenance'||r==='paused'||r==='not_ready';
+function reasonText(r){return ({maintenance:'Aso Hub geçici bakım modunda. Daha sonra tekrar deneyin.',paused:'Lisansınız yönetici tarafından geçici olarak askıya alındı.',bound:'Bu anahtar başka bir tarayıcıyla eşleşmiş. Yöneticiye başvurun.',not_ready:'Soru havuzu hazırlanıyor. Daha sonra tekrar deneyin.'})[r]||'Anahtar geçersiz, iptal edilmiş veya süresi dolmuş.';}
+$('#retry-session').addEventListener('click',()=>location.reload());
 function getDevice(){
  let token=localStorage.getItem(DEVICE_KEY);
  if(!/^[0-9a-f]{64}$/.test(token||'')){
@@ -231,14 +234,15 @@ function getDevice(){
  if(localStorage.getItem(DEVICE_KEY)!==token)throw new Error('Tarayıcı depolama izni gerekiyor.');
  return token;
 }
-function lock(note){
+function lock(note,keep=false){
  clearInterval(monitor); activeLicense=null;
- try{localStorage.removeItem(SESSION_KEY)}catch{}
+ if(!keep){try{localStorage.removeItem(SESSION_KEY)}catch{}}
+ $('#retry-session').hidden=!keep;
  study.hidden=true;$('#bank').replaceChildren();gateEl.hidden=false;form.reset();setMsg(note);
 }
-function lockAndReload(note){
+function lockAndReload(note,keep=false){
  try{sessionStorage.setItem('aso-notice',note)}catch{}
- lock(note);location.reload();
+ lock(note,keep);location.reload();
 }
 async function loadStudy(id,device){
  const data=await rpc('aso_access',{p_id:id,p_device:device,p_include_bank:true});
@@ -256,8 +260,8 @@ async function verifySession(){
  verifying=true;
  try{
   const data=await rpc('aso_access',{p_id:activeLicense.id,p_device:activeLicense.device,p_include_bank:false});
-  if(!data?.ok)lockAndReload('Erişim izniniz artık geçerli değil.');
- }catch(e){lockAndReload('Oturum çevrim içi doğrulanamadı. Lütfen tekrar giriş yapın.')}
+  if(!data?.ok)lockAndReload(reasonText(data?.reason),temporary(data?.reason));
+ }catch(e){lockAndReload('Oturum çevrim içi doğrulanamadı. Bağlantınızı kontrol edin.',true)}
  finally{verifying=false}
 }
 form.addEventListener('submit',async e=>{
@@ -267,9 +271,9 @@ form.addEventListener('submit',async e=>{
   if(!/^[0-9a-f]{32}$/.test(code)){setMsg('Erişim anahtarı geçersiz.');return}
   const device=getDevice();
   const data=await rpc('aso_activate',{p_code:code,p_device:device});
-  if(!data?.ok){setMsg(data?.reason==='bound'?'Bu anahtar başka bir tarayıcıyla eşleşmiş. Yöneticiye başvurun.':'Anahtar geçersiz, iptal edilmiş veya süresi dolmuş.');return}
+  if(!data?.ok){setMsg(reasonText(data?.reason));return}
   const loaded=await loadStudy(data.id,device);
-  if(!loaded?.ok)setMsg('Erişim doğrulandı fakat soru havuzu yüklenemedi.');
+  if(!loaded?.ok){if(temporary(loaded?.reason)){localStorage.setItem(SESSION_KEY,data.id);lock(reasonText(loaded.reason),true)}else setMsg(reasonText(loaded?.reason));}
  }catch(e){setMsg('Giriş yapılamadı. İnternet bağlantınızı ve tarayıcı depolama ayarlarını kontrol edin.')}
  finally{submit.disabled=false}
 });
@@ -283,8 +287,8 @@ window.addEventListener('pageshow',e=>{if(e.persisted)verifySession()});
   if(!id)return;
   submit.disabled=true;setMsg('Oturum doğrulanıyor…');
   const data=await loadStudy(id,getDevice());
-  if(!data?.ok)lock('Kayıtlı oturum geçersiz. Anahtarınızla tekrar giriş yapın.');
- }catch{lock('Oturum doğrulanamadı. Lütfen tekrar giriş yapın.')}
+  if(!data?.ok)lock(reasonText(data?.reason),temporary(data?.reason));
+ }catch{lock('Oturum doğrulanamadı. Bağlantınızı kontrol edip tekrar deneyin.',true)}
  finally{submit.disabled=false}
 })();
 </script></body></html>
