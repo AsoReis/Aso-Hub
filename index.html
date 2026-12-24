@@ -91,6 +91,64 @@
 }
 @media print{.theme-picker,#theme-dialog{display:none!important}}
 
+/* Mallıklarım — kişisel tekrar havuzu */
+@media screen{
+  .shuffle-controls .shuffle-primary:disabled{opacity:.52;cursor:not-allowed}
+  .shuffle-controls .mistake-trigger{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:9px 16px;color:#ffeccc;background:linear-gradient(145deg,#553b24,#30251c 80%);border:1px solid #c69b60;border-radius:13px;font-size:1.06rem;font-weight:900;letter-spacing:.025em;line-height:1.2;box-shadow:inset 0 1px 0 #ffe5b84a,0 3px 9px #0003}
+  .shuffle-controls .mistake-trigger:hover{background:linear-gradient(145deg,#67492c,#403022);border-color:#f3c98b}
+  .shuffle-controls .mistake-trigger[aria-pressed=true]{background:#f1d29c;color:#352518;border-color:#b68243;box-shadow:inset 0 1px 0 #fff4db,0 3px 9px #0003}
+  .mistake-trigger-mark{width:20px;height:20px;display:grid;place-items:center;flex:none;border:1px solid currentColor;border-radius:6px;font-weight:900;font-size:.85rem}
+  .mistake-count{display:inline-grid;place-items:center;min-width:24px;height:23px;padding:0 5px;border:1px solid currentColor;border-radius:12px;font-size:.78rem;font-weight:800;line-height:1}
+  .shuffle-scope{flex:0 0 100%;margin:0;font-size:.78rem;text-align:left;line-height:1.35}
+  .mistake-activebar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--theme-answer-head);border:1px solid var(--theme-action-border);border-radius:10px;padding:8px 11px;margin-top:8px;color:var(--ink);font-size:.88rem;font-weight:700}
+  .mistake-activebar button{background:var(--theme-control);border:1px solid var(--border);border-radius:8px;color:var(--accent);font-weight:700;padding:6px 10px;font-size:.82rem}
+  .mistake-activebar button:hover{background:var(--theme-hover)}
+  .mistake-dialog{position:fixed;inset:0;margin:auto;width:min(770px,calc(100% - 28px));max-width:none;max-height:min(91vh,790px);max-height:min(91dvh,790px);padding:0;border:1px solid var(--border);border-radius:22px;background:var(--theme-header);color:var(--ink);box-shadow:0 22px 80px #0008;overflow:hidden}
+  .mistake-dialog:not([open]){display:none}.mistake-dialog[open]{display:flex;flex-direction:column}
+  .mistake-dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+  html:has(.mistake-dialog[open]){overflow:hidden}
+  #mistake-intro-dialog{width:min(505px,calc(100% - 28px));background:var(--theme-header);border-color:#b68a54;padding:clamp(22px,5vw,36px);text-align:center;align-items:center;gap:20px}
+  .mistake-intro-mark{width:58px;height:58px;display:grid;place-items:center;border:1px solid #c69b60;border-radius:17px;background:linear-gradient(145deg,#553b24,#30251c);color:#ffeccc;text-shadow:0 1px 0 #0009;font-size:2.1rem;font-weight:900;box-shadow:inset 0 1px 0 #ffe5b825,0 5px 12px #0003;line-height:1}
+  #mistake-intro-title{margin:0;font-size:clamp(1.4rem,4.8vw,2rem);color:var(--theme-title);line-height:1.3;font-weight:900;letter-spacing:-.025em;max-width:18ch}
+  .mistake-primary{border:1px solid #bb9157;background:linear-gradient(145deg,#f2d6a2,#d5b17a);color:#2e2217;border-radius:11px;padding:10px 17px;font-weight:850;line-height:1.3;box-shadow:inset 0 1px 0 #fff0d6,0 3px 8px #0003}
+  .mistake-primary:hover{background:#f8dfb3}.mistake-primary:disabled{opacity:.55;cursor:not-allowed}
+  #mistake-confirm-intro{width:100%;font-size:1.05rem;min-height:47px}
+  .mistake-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px 12px;border-bottom:1px solid var(--border);flex:none}
+  .mistake-dialog-head h2{margin:0;color:var(--theme-title);font-size:1.35rem;line-height:1.2}
+  .mistake-dialog-head p{margin:4px 0 0;color:var(--muted);font-size:.85rem}
+  .mistake-dialog-body{padding:15px 22px 20px;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable}
+  .mistake-number-label{font-weight:750;font-size:.94rem;display:block;margin-bottom:6px;color:var(--ink)}
+  .mistake-entry{display:flex;gap:8px;align-items:stretch}
+  #mistake-input{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--theme-control);color:var(--ink);font:inherit}
+  #mistake-input::placeholder{color:var(--muted);opacity:1}
+  #mistake-input[aria-invalid=true]{border-color:#ca785c;outline:2px solid #ca785c}
+  .mistake-secondary{border:1px solid var(--border);background:var(--theme-control);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:750;font-size:.87rem;white-space:nowrap}
+  .mistake-secondary:hover{background:var(--theme-hover);border-color:var(--accent)}
+  .mistake-help{color:var(--muted);font-size:.78rem;margin:5px 0 2px;line-height:1.4}
+  .mistake-error{color:var(--ink);font-size:.84rem;margin:8px 0 0;padding:8px 10px;background:var(--theme-answer);border:1px solid #ca785c;border-radius:8px}
+  .mistake-grid-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 9px}
+  .mistake-grid-head h3{font-size:.92rem;font-weight:750;margin:0;color:var(--ink)}
+  .mistake-grid-head button{padding:5px 9px;font-size:.79rem}
+  .mistake-group{padding:0;margin:0 0 16px}
+  .mistake-group h4{font-size:.82rem;color:var(--muted);margin:0 0 7px;font-weight:750}
+  .mistake-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(43px,1fr));gap:6px}
+  .mistake-number{min-height:38px;padding:4px 2px;line-height:1.1;background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums;position:relative}
+  .mistake-number:hover{background:var(--theme-hover);border-color:var(--accent)}
+  .mistake-number[aria-pressed=true]{background:var(--theme-action);border:2px solid var(--theme-action-border);color:var(--theme-action-ink);box-shadow:inset 0 0 0 1px var(--theme-action-ink);padding:3px 1px;font-weight:900}
+  .mistake-number[aria-pressed=true]::after{content:"✓";position:absolute;right:3px;top:1px;font-size:.65rem;line-height:1}
+  .mistake-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 22px;border-top:1px solid var(--border);background:var(--theme-header)}
+  .mistake-footer-count{font-size:.85rem;color:var(--muted);font-weight:700}
+  @media(max-width:600px){
+    .shuffle-controls .mistake-trigger{min-height:42px;padding:8px 12px;font-size:.98rem;gap:7px}
+    .shuffle-scope{font-size:.76rem}
+    .mistake-dialog-head{padding:13px 14px 11px}.mistake-dialog-body{padding:12px 14px 16px}.mistake-dialog-head h2{font-size:1.2rem}
+    .mistake-grid{grid-template-columns:repeat(auto-fill,minmax(43px,1fr));gap:6px}.mistake-footer{padding:12px 14px;gap:9px}
+    .mistake-footer .mistake-primary{font-size:.83rem;padding:10px 12px}.mistake-footer-count{font-size:.8rem}
+    .mistake-entry{gap:6px}.mistake-entry .mistake-secondary{padding:8px 10px}
+  }
+}
+@media print{.mistake-dialog,.mistake-trigger,.mistake-activebar{display:none!important}}
+
 /* Aso Hub access gate */
 .gate{min-height:100svh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at 50% 0%,#3a586166 0%,transparent 65%),var(--bg)}
 .gate-card{max-width:430px;width:100%;padding:clamp(24px,6vw,42px);background:var(--paper);border:1px solid var(--border);border-radius:24px;box-shadow:0 18px 60px #15242c55}
@@ -236,10 +294,11 @@
 <div class="toolbar"><div class="container"><div class="session-line"><span id="member-name"></span></div>
 <nav class="tabs" aria-label="Soru türü filtreleri"><button class="tab" data-filter="all" aria-pressed="true">Tümü · 190</button><button class="tab" data-filter="test" aria-pressed="false">Test · 85</button><button class="tab" data-filter="capraz" aria-pressed="false">Çapraz · 15</button><button class="tab" data-filter="klasik" aria-pressed="false">Klasik · 60</button><button class="tab" data-filter="bosluk" aria-pressed="false">Boşluk doldurma · 30</button></nav>
 <div class="filters"><input type="search" id="search" placeholder="Soru veya anahtar kelime ara…" aria-label="Sorularda ara"><select id="topic-filter" aria-label="Konu seç"><option value="all">Tüm konular</option><option value="ESD">5.12 ESD</option><option value="Yazilim">5.13 Yazılım yönetimi</option><option value="EMC">5.14 EMC</option><option value="Tipik">5.15 Uçak sistemleri</option></select><button class="hide" id="hide-all">Tüm cevapları gizle</button></div>
-<div class="shuffle-controls" aria-label="Soru havuzu sıralaması"><button class="shuffle-primary" id="shuffle-pool" type="button">Havuzu karıştır</button><button class="shuffle-secondary" id="reset-order" type="button" disabled>Karıştırmayı iptal et</button><span class="shuffle-scope" id="shuffle-scope">Her tür ve şıkları kendi içinde karışır</span></div><div class="info"><span id="status" role="status" aria-live="polite">190 soru gösteriliyor • 0 cevap açık</span><button id="top" type="button">Başa dön</button></div></div></div>
+<div class="shuffle-controls" aria-label="Soru havuzu sıralaması"><button class="shuffle-primary" id="shuffle-pool" type="button">Havuzu karıştır</button><button class="shuffle-secondary" id="reset-order" type="button" disabled>Karıştırmayı iptal et</button><button class="mistake-trigger" id="mistake-open" type="button" aria-haspopup="dialog" aria-controls="mistake-intro-dialog" aria-pressed="false"><span class="mistake-trigger-mark" aria-hidden="true">!</span><span>Mallıklarım</span><span class="mistake-count" id="mistake-count">0</span></button><span class="shuffle-scope" id="shuffle-scope">Her tür ve şıkları kendi içinde karışır</span></div><div class="mistake-activebar" id="mistake-activebar" hidden><span id="mistake-active-label">Mallıklarım</span><button type="button" id="mistake-exit">Tüm sorulara dön</button></div><div class="info"><span id="status" role="status" aria-live="polite">190 soru gösteriliyor • 0 cevap açık</span><button id="top" type="button">Başa dön</button></div></div></div>
 <main class="container" id="bank"></main>
 <footer><div class="container"><strong style="color:var(--accent)">Aso Hub — Seçkinlerin kalkış noktası. ✈️</strong><br>Bilgi yakıtımız, başarı rotamız.<details style="margin-top:12px"><summary style="font-size:.85rem">Kaynak ve hak bilgisi</summary><div style="margin-top:6px">Kaynak: Prof. Dr. Yıldırım Kemal Yıllıkçı • İstanbul Gelişim Üniversitesi, Uçak Bakım ve Onarım<br>© 2026 YILDIRIM KEMAL / İGÜ. Eğitim amaçlıdır. Kaynak metinlerin hakları ilgili kurumlara aittir.</div></details></div></footer>
-</div></div></div><dialog id="theme-dialog" aria-labelledby="theme-dialog-title"><div class="theme-dialog-head"><div><h2 id="theme-dialog-title">Renk teması seç</h2><p>16 mat renk paleti</p></div><button class="theme-close" id="theme-close" type="button" aria-label="Tema seçimini kapat">×</button></div><div class="theme-dialog-body"><section class="theme-section"><h3>Koyu temalar</h3><div class="theme-grid"><button type="button" class="theme-card" data-theme-choice="petrol" aria-pressed="false" style="--sample-bg:#263640;--sample-paper:#354751;--sample-border:#566b73;--sample-title:#e2e8e5;--sample-accent:#9ce0dd;--sample-ink:#e4e9e7"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Petrol</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="fume" aria-pressed="false" style="--sample-bg:#292b30;--sample-paper:#393c42;--sample-border:#5b626f;--sample-title:#e5d8bb;--sample-accent:#b2d5ed;--sample-ink:#e4e7e9"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Füme</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="okyanus" aria-pressed="false" style="--sample-bg:#27364b;--sample-paper:#374966;--sample-border:#5b7190;--sample-title:#bcd6ff;--sample-accent:#ace4f3;--sample-ink:#e6ebf1"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Okyanus</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="adacayi" aria-pressed="false" style="--sample-bg:#303e36;--sample-paper:#405146;--sample-border:#657969;--sample-title:#dce7c7;--sample-accent:#b8e3cb;--sample-ink:#e7ebe2"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Adaçayı</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="lavanta" aria-pressed="false" style="--sample-bg:#343041;--sample-paper:#464052;--sample-border:#70647b;--sample-title:#e4d4f6;--sample-accent:#cec0f3;--sample-ink:#e9e5ef"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Lavanta</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="gece" aria-pressed="false" style="--sample-bg:#14212f;--sample-paper:#223347;--sample-border:#4e5f72;--sample-title:#d5e5f4;--sample-accent:#b3d8ff;--sample-ink:#e3e9ef"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Gece Mavisi</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="grafit" aria-pressed="false" style="--sample-bg:#191c20;--sample-paper:#282e34;--sample-border:#565b61;--sample-title:#ececf1;--sample-accent:#d2dbe4;--sample-ink:#e8eaed"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Grafit</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="zumrut" aria-pressed="false" style="--sample-bg:#1a302a;--sample-paper:#28453b;--sample-border:#536e64;--sample-title:#d2ecd9;--sample-accent:#a8e6c7;--sample-ink:#e0ebe4"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Zümrüt</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="bordo" aria-pressed="false" style="--sample-bg:#34242d;--sample-paper:#49333e;--sample-border:#745d67;--sample-title:#f0d1da;--sample-accent:#f5c3d1;--sample-ink:#f0e3e7"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Bordo</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="kakao" aria-pressed="false" style="--sample-bg:#332a25;--sample-paper:#483a30;--sample-border:#716256;--sample-title:#f0d9bb;--sample-accent:#e9c7a0;--sample-ink:#eee4d7"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Kakao</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="kehribar" aria-pressed="false" style="--sample-bg:#302b20;--sample-paper:#443a29;--sample-border:#6f644e;--sample-title:#f2e4b7;--sample-accent:#f5d18b;--sample-ink:#efe9d8"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Kehribar</span><span class="theme-selected" aria-hidden="true">✓</span></span></button></div></section><section class="theme-section"><h3>Yumuşak açık temalar</h3><div class="theme-grid"><button type="button" class="theme-card" data-theme-choice="duman" aria-pressed="false" style="--sample-bg:#a3adaa;--sample-paper:#c6ceca;--sample-border:#899994;--sample-title:#244746;--sample-accent:#173f40;--sample-ink:#253333"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Duman</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="keten" aria-pressed="false" style="--sample-bg:#c8c0ad;--sample-paper:#e1d9c6;--sample-border:#a7a392;--sample-title:#384833;--sample-accent:#414d37;--sample-ink:#292e28"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Keten</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="kumtasi" aria-pressed="false" style="--sample-bg:#c8b4a3;--sample-paper:#e0cdbb;--sample-border:#ae9a8a;--sample-title:#653c2f;--sample-accent:#65402f;--sample-ink:#382b27"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Kumtaşı</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="buzmavisi" aria-pressed="false" style="--sample-bg:#b3c4d0;--sample-paper:#d1dce4;--sample-border:#99a7b3;--sample-title:#25465b;--sample-accent:#244e6b;--sample-ink:#233745"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Buz Mavisi</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="sisyesili" aria-pressed="false" style="--sample-bg:#b3c2b1;--sample-paper:#d3dfce;--sample-border:#99a898;--sample-title:#2c4a35;--sample-accent:#244d33;--sample-ink:#26382b"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Sis Yeşili</span><span class="theme-selected" aria-hidden="true">✓</span></span></button></div></section></div></dialog><script>
+</div></div></div><dialog id="theme-dialog" aria-labelledby="theme-dialog-title"><div class="theme-dialog-head"><div><h2 id="theme-dialog-title">Renk teması seç</h2><p>16 mat renk paleti</p></div><button class="theme-close" id="theme-close" type="button" aria-label="Tema seçimini kapat">×</button></div><div class="theme-dialog-body"><section class="theme-section"><h3>Koyu temalar</h3><div class="theme-grid"><button type="button" class="theme-card" data-theme-choice="petrol" aria-pressed="false" style="--sample-bg:#263640;--sample-paper:#354751;--sample-border:#566b73;--sample-title:#e2e8e5;--sample-accent:#9ce0dd;--sample-ink:#e4e9e7"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Petrol</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="fume" aria-pressed="false" style="--sample-bg:#292b30;--sample-paper:#393c42;--sample-border:#5b626f;--sample-title:#e5d8bb;--sample-accent:#b2d5ed;--sample-ink:#e4e7e9"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Füme</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="okyanus" aria-pressed="false" style="--sample-bg:#27364b;--sample-paper:#374966;--sample-border:#5b7190;--sample-title:#bcd6ff;--sample-accent:#ace4f3;--sample-ink:#e6ebf1"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Okyanus</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="adacayi" aria-pressed="false" style="--sample-bg:#303e36;--sample-paper:#405146;--sample-border:#657969;--sample-title:#dce7c7;--sample-accent:#b8e3cb;--sample-ink:#e7ebe2"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Adaçayı</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="lavanta" aria-pressed="false" style="--sample-bg:#343041;--sample-paper:#464052;--sample-border:#70647b;--sample-title:#e4d4f6;--sample-accent:#cec0f3;--sample-ink:#e9e5ef"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Lavanta</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="gece" aria-pressed="false" style="--sample-bg:#14212f;--sample-paper:#223347;--sample-border:#4e5f72;--sample-title:#d5e5f4;--sample-accent:#b3d8ff;--sample-ink:#e3e9ef"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Gece Mavisi</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="grafit" aria-pressed="false" style="--sample-bg:#191c20;--sample-paper:#282e34;--sample-border:#565b61;--sample-title:#ececf1;--sample-accent:#d2dbe4;--sample-ink:#e8eaed"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Grafit</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="zumrut" aria-pressed="false" style="--sample-bg:#1a302a;--sample-paper:#28453b;--sample-border:#536e64;--sample-title:#d2ecd9;--sample-accent:#a8e6c7;--sample-ink:#e0ebe4"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Zümrüt</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="bordo" aria-pressed="false" style="--sample-bg:#34242d;--sample-paper:#49333e;--sample-border:#745d67;--sample-title:#f0d1da;--sample-accent:#f5c3d1;--sample-ink:#f0e3e7"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Bordo</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="kakao" aria-pressed="false" style="--sample-bg:#332a25;--sample-paper:#483a30;--sample-border:#716256;--sample-title:#f0d9bb;--sample-accent:#e9c7a0;--sample-ink:#eee4d7"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Kakao</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="kehribar" aria-pressed="false" style="--sample-bg:#302b20;--sample-paper:#443a29;--sample-border:#6f644e;--sample-title:#f2e4b7;--sample-accent:#f5d18b;--sample-ink:#efe9d8"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Kehribar</span><span class="theme-selected" aria-hidden="true">✓</span></span></button></div></section><section class="theme-section"><h3>Yumuşak açık temalar</h3><div class="theme-grid"><button type="button" class="theme-card" data-theme-choice="duman" aria-pressed="false" style="--sample-bg:#a3adaa;--sample-paper:#c6ceca;--sample-border:#899994;--sample-title:#244746;--sample-accent:#173f40;--sample-ink:#253333"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Duman</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="keten" aria-pressed="false" style="--sample-bg:#c8c0ad;--sample-paper:#e1d9c6;--sample-border:#a7a392;--sample-title:#384833;--sample-accent:#414d37;--sample-ink:#292e28"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Keten</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="kumtasi" aria-pressed="false" style="--sample-bg:#c8b4a3;--sample-paper:#e0cdbb;--sample-border:#ae9a8a;--sample-title:#653c2f;--sample-accent:#65402f;--sample-ink:#382b27"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Kumtaşı</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="buzmavisi" aria-pressed="false" style="--sample-bg:#b3c4d0;--sample-paper:#d1dce4;--sample-border:#99a7b3;--sample-title:#25465b;--sample-accent:#244e6b;--sample-ink:#233745"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Buz Mavisi</span><span class="theme-selected" aria-hidden="true">✓</span></span></button><button type="button" class="theme-card" data-theme-choice="sisyesili" aria-pressed="false" style="--sample-bg:#b3c2b1;--sample-paper:#d3dfce;--sample-border:#99a898;--sample-title:#2c4a35;--sample-accent:#244d33;--sample-ink:#26382b"><span class="theme-preview" aria-hidden="true"><span class="theme-preview-bar"></span><span class="theme-preview-card"><span class="theme-preview-letters">Aa</span><span class="theme-preview-lines"><i></i><i></i></span></span></span><span class="theme-preview-name"><span>Sis Yeşili</span><span class="theme-selected" aria-hidden="true">✓</span></span></button></div></section></div></dialog><dialog id="mistake-intro-dialog" class="mistake-dialog" aria-labelledby="mistake-intro-title"><span class="mistake-intro-mark" aria-hidden="true">!</span><h2 id="mistake-intro-title">Mal Gibi Yanlış Yaptığın Soru Numaralarını İşaretle</h2><button class="mistake-primary" id="mistake-confirm-intro" type="button">Tamam Abi Kızma</button></dialog>
+<dialog id="mistake-editor-dialog" class="mistake-dialog" aria-labelledby="mistake-editor-title"><div class="mistake-dialog-head"><div><h2 id="mistake-editor-title">Mallıklarım</h2><p id="mistake-course-name"></p></div><button type="button" class="theme-close" id="mistake-close-editor" aria-label="Seçimi kapat">×</button></div><div class="mistake-dialog-body"><label class="mistake-number-label" for="mistake-input">Soru numaralarını gir</label><div class="mistake-entry"><input id="mistake-input" type="text" placeholder="Örn. 3, 7, 12-15" autocomplete="off" spellcheck="false" aria-describedby="mistake-help mistake-error"><button type="button" class="mistake-secondary" id="mistake-add">Ekle</button></div><p class="mistake-help" id="mistake-help">Virgül, boşluk veya aralık (12-15) kullanabilirsin.</p><p class="mistake-error" id="mistake-error" role="alert" hidden></p><div class="mistake-grid-head"><h3>Veya numaraları işaretle</h3><button class="mistake-secondary" type="button" id="mistake-clear">Seçimi temizle</button></div><div id="mistake-grid"></div></div><div class="mistake-footer"><span class="mistake-footer-count" id="mistake-draft-count" aria-live="polite">0 soru seçili</span><button class="mistake-primary" type="button" id="mistake-apply">İşaretli soruları göster</button></div></dialog><script>
 'use strict';
 const themeNames={"petrol":"Petrol","fume":"Füme","okyanus":"Okyanus","adacayi":"Adaçayı","lavanta":"Lavanta","duman":"Duman","gece":"Gece Mavisi","grafit":"Grafit","zumrut":"Zümrüt","bordo":"Bordo","kakao":"Kakao","kehribar":"Kehribar","keten":"Keten","kumtasi":"Kumtaşı","buzmavisi":"Buz Mavisi","sisyesili":"Sis Yeşili"};
 const themeStorageKey='asodan-sevgiler-theme-v1';
@@ -262,6 +321,12 @@ function restoreTheme(){
 function closeThemes(){
   if(themeDialog.open)themeDialog.close();
 }
+const mistakeIntro=document.querySelector('#mistake-intro-dialog');
+const mistakeEditor=document.querySelector('#mistake-editor-dialog');
+function closeMistakeDialogs(){
+  if(mistakeIntro.open)mistakeIntro.close();
+  if(mistakeEditor.open)mistakeEditor.close();
+}
 themePicker.addEventListener('click',()=>{
   if(themeDialog.open)return;
   themeDialog.showModal();
@@ -278,14 +343,36 @@ const questions=[...document.querySelectorAll('.question')],details=[...document
 let active='all';
 const typeNames={test:'Test',capraz:'Çapraz',klasik:'Klasik',bosluk:'Boşluk doldurma'};
 const topicNames=course.topics;
+const questionNumber=q=>Number(q.id.match(/(\d+)$/)?.[1]||q.querySelector('h4')?.textContent.match(/^\s*(\d+)\./)?.[1]);
+const numberMap=new Map(questions.map(q=>[questionNumber(q),q]));
+const mistakeKey='aso-hub-mistakes-v1:'+activeLicense.id+':'+course.slug;
+let marked=new Set(),draft=new Set(),mistakeMode=false;
+try{const saved=JSON.parse(localStorage.getItem(mistakeKey)||'[]');if(Array.isArray(saved))marked=new Set(saved.filter(n=>Number.isInteger(n)&&numberMap.has(n)))}catch{}
+const mistakeOpen=document.querySelector('#mistake-open'),mistakeCount=document.querySelector('#mistake-count'),mistakeActivebar=document.querySelector('#mistake-activebar'),mistakeActiveLabel=document.querySelector('#mistake-active-label'),mistakeInput=document.querySelector('#mistake-input'),mistakeError=document.querySelector('#mistake-error'),mistakeGrid=document.querySelector('#mistake-grid'),mistakeApply=document.querySelector('#mistake-apply'),mistakeDraftCount=document.querySelector('#mistake-draft-count');
+const headingOriginal=new Map([...groups.map(g=>g.querySelector('.type-title')),...topics.map(g=>g.querySelector('.group-title'))].filter(Boolean).map(h=>[h,h.textContent]));
 search.value='';
 topic.replaceChildren(new Option('Tüm konular','all'));
 for(const [key,label] of Object.entries(topicNames))topic.add(new Option(label,key));
-for(const t of tabs){
-  const type=t.dataset.filter;
-  const count=type==='all'?questions.length:questions.filter(q=>q.dataset.type===type).length;
-  t.textContent=(type==='all'?'Tümü':typeNames[type])+' · '+count;
-  t.setAttribute('aria-pressed',String(type==='all'));
+function inMistakePool(q){return !mistakeMode||marked.has(questionNumber(q))}
+function refreshPoolLabels(){
+  const poolQuestions=questions.filter(inMistakePool);
+  for(const t of tabs){
+    const type=t.dataset.filter;
+    const count=poolQuestions.filter(q=>type==='all'||q.dataset.type===type).length;
+    t.textContent=(type==='all'?'Tümü':typeNames[type])+' · '+count;
+    t.setAttribute('aria-pressed',String(type===active));
+  }
+  for(const [h,original] of headingOriginal){
+    if(!mistakeMode){h.textContent=original;continue}
+    const group=h.closest('.type-group'),topicGroup=h.closest('.topic-group');
+    const count=poolQuestions.filter(q=>q.dataset.type===group.dataset.type&&(!topicGroup||q.dataset.topic===topicGroup.dataset.topic)).length;
+    h.textContent=original.replace(/\(\d+( soru)?\)$/,(_,suffix)=>'('+count+(suffix||'')+')');
+  }
+  mistakeCount.textContent=marked.size;
+  mistakeOpen.setAttribute('aria-pressed',String(mistakeMode));
+  mistakeOpen.setAttribute('aria-label','Mallıklarım, '+marked.size+' işaretli soru');
+  mistakeActiveLabel.textContent='Mallıklarım · '+marked.size+' işaretli soru';
+  mistakeActivebar.hidden=!mistakeMode;
 }
 const normalize=s=>s.toLocaleLowerCase('tr').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 for(const q of questions){
@@ -350,16 +437,23 @@ function shuffledCopy(items,previous,random=Math.random){
   if(copy.length>1&&copy.every((q,i)=>q===previous[i]))[copy[0],copy[1]]=[copy[1],copy[0]];
   return copy;
 }
-function selectedPools(){return active==='all'?[...pools.values()]:[pools.get(active)]}
+function poolCandidates(pool){return pool.original.filter(inMistakePool)}
+function selectedPools(){
+  const list=active==='all'?[...pools.values()]:[pools.get(active)];
+  return list.filter(p=>p&&poolCandidates(p).length);
+}
 function updateControls(){
-  const list=selectedPools(),any=list.some(p=>p.shuffled),all=list.every(p=>p.shuffled);
+  const list=selectedPools(),any=list.some(p=>p.shuffled),all=list.length>0&&list.every(p=>p.shuffled);
   shuffleButton.textContent=all?'Yeniden karıştır':'Havuzu karıştır';
+  shuffleButton.disabled=!list.some(p=>{const q=poolCandidates(p);return q.length>1||q.some(x=>choicePools.has(x))});
   resetButton.disabled=!any;
-  scopeLabel.textContent=active==='all'?'Her tür ve şıkları kendi içinde karışır':typeNames[active]+' havuzu'+((active==='test'||active==='capraz')?' ve şıkları':'');
+  scopeLabel.textContent=mistakeMode?'Yalnızca işaretlediğin sorular ve şıkları karışır':active==='all'?'Her tür ve şıkları kendi içinde karışır':typeNames[active]+' havuzu'+((active==='test'||active==='capraz')?' ve şıkları':'');
 }
 function shufflePool(pool){
-  const previous=pool.shuffled?Array.from(pool.deck.children):pool.original;
-  const order=shuffledCopy(pool.original,previous);
+  const candidates=poolCandidates(pool);
+  if(!candidates.length)return;
+  const previous=pool.shuffled?Array.from(pool.deck.children):candidates;
+  const order=shuffledCopy(candidates,previous);
   for(const q of order){q.querySelector('details').open=false;shuffleChoices(q);pool.deck.append(q)}
   pool.shuffled=true;pool.group.classList.add('is-shuffled');pool.deck.hidden=false;
 }
@@ -378,7 +472,7 @@ function updateStatus(){
 function applyFilters(){
   const needle=normalize(search.value.trim());
   for(const q of questions){
-    q.hidden=!((active==='all'||q.dataset.type===active)&&(topic.value==='all'||q.dataset.topic===topic.value)&&(!needle||q.dataset.search.includes(needle)));
+    q.hidden=!(inMistakePool(q)&&(active==='all'||q.dataset.type===active)&&(topic.value==='all'||q.dataset.topic===topic.value)&&(!needle||q.dataset.search.includes(needle)));
     if(q.hidden)q.querySelector('details').open=false;
   }
   for(const g of topics)g.hidden=![...g.querySelectorAll('.question')].some(q=>!q.hidden);
@@ -389,6 +483,101 @@ function applyFilters(){
   }
   updateControls();updateStatus();
 }
+function setError(message=''){
+  mistakeError.textContent=message;mistakeError.hidden=!message;
+  mistakeInput.setAttribute('aria-invalid',String(Boolean(message)));
+}
+function updateDraft(){
+  mistakeGrid.querySelectorAll('[data-number]').forEach(btn=>btn.setAttribute('aria-pressed',String(draft.has(Number(btn.dataset.number)))));
+  mistakeDraftCount.textContent=draft.size+' soru seçili';
+  mistakeApply.textContent=draft.size||mistakeInput.value.trim()?'İşaretli soruları göster':'Seçimi kaydet';
+}
+function buildMistakeGrid(){
+  mistakeGrid.replaceChildren();
+  const frag=document.createDocumentFragment();
+  for(const [type,label] of Object.entries(typeNames)){
+    const items=questions.filter(q=>q.dataset.type===type).sort((a,b)=>questionNumber(a)-questionNumber(b));
+    if(!items.length)continue;
+    const section=document.createElement('section');section.className='mistake-group';
+    const h=document.createElement('h4');h.textContent=label+' · '+items[0].id.match(/(\d+)$/)[1]+'–'+items[items.length-1].id.match(/(\d+)$/)[1];
+    const grid=document.createElement('div');grid.className='mistake-grid';grid.setAttribute('role','group');grid.setAttribute('aria-label',label+' soru numaraları');
+    for(const q of items){
+      const n=questionNumber(q),btn=document.createElement('button');btn.type='button';btn.className='mistake-number';btn.dataset.number=n;btn.textContent=n;btn.setAttribute('aria-label','Soru '+n);btn.setAttribute('aria-pressed',String(draft.has(n)));grid.append(btn);
+    }
+    section.append(h,grid);frag.append(section);
+  }
+  mistakeGrid.append(frag);
+}
+function addEnteredNumbers(){
+  const raw=mistakeInput.value.trim();
+  if(!raw)return true;
+  // Support space/comma/semicolon separated numbers and inclusive ranges, preserving source numbers.
+  const parts=raw.replace(/[–—]/g,'-').replace(/\s*-\s*/g,'-').split(/[\s,;]+/).filter(Boolean);
+  const numbers=new Set(),bad=[];
+  for(const part of parts){
+    const m=part.match(/^(\d+)(?:-(\d+))?$/);
+    if(!m){bad.push(part);continue}
+    const first=Number(m[1]),last=m[2]?Number(m[2]):first;
+    if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last)||first>last||!numberMap.has(first)||!numberMap.has(last)||last-first>=numberMap.size){bad.push(part);continue}
+    let valid=true;
+    for(let n=first;n<=last;n++){if(!numberMap.has(n)){valid=false;break}}
+    if(!valid){bad.push(part);continue}
+    for(let n=first;n<=last;n++)numbers.add(n);
+  }
+  if(bad.length||!numbers.size){
+    setError('Geçersiz numara veya aralık: '+(bad.slice(0,5).join(', ')||raw.slice(0,80))+'. 1–'+Math.max(...numberMap.keys())+' arasında soru numarası gir.');
+    mistakeInput.focus();return false;
+  }
+  for(const n of numbers)draft.add(n);
+  mistakeInput.value='';setError();updateDraft();return true;
+}
+function switchMistakeMode(on){
+  // Start a separate clean review order. A mix in either pool must not leak into the other.
+  for(const p of pools.values())restorePool(p);
+  mistakeMode=on&&marked.size>0;
+  active='all';search.value='';topic.value='all';
+  for(const d of details)d.open=false;
+  refreshPoolLabels();applyFilters();window.scrollTo({top:0,behavior:'auto'});
+}
+mistakeOpen.addEventListener('click',()=>{
+  if(mistakeIntro.open||mistakeEditor.open)return;
+  mistakeIntro.showModal();
+  document.querySelector('#mistake-confirm-intro').focus({preventScroll:true});
+},{signal});
+document.querySelector('#mistake-confirm-intro').addEventListener('click',()=>{
+  mistakeIntro.close();
+  draft=new Set(marked);
+  mistakeInput.value='';setError();
+  document.querySelector('#mistake-course-name').textContent=course.title+' · '+questions.length+' soru';
+  buildMistakeGrid();updateDraft();
+  mistakeEditor.showModal();
+  mistakeEditor.querySelector('.mistake-dialog-body').scrollTop=0;
+  // Keep the mobile keyboard closed until the user taps the number field.
+  document.querySelector('#mistake-close-editor').focus({preventScroll:true});
+},{signal});
+document.querySelector('#mistake-close-editor').addEventListener('click',()=>mistakeEditor.close(),{signal});
+for(const dialog of [mistakeIntro,mistakeEditor])dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+},{signal});
+mistakeGrid.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-number]');if(!btn)return;
+  const n=Number(btn.dataset.number);
+  if(draft.has(n))draft.delete(n);else draft.add(n);
+  updateDraft();
+},{signal});
+document.querySelector('#mistake-add').addEventListener('click',addEnteredNumbers,{signal});
+mistakeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addEnteredNumbers()}},{signal});
+mistakeInput.addEventListener('input',()=>{setError();updateDraft()},{signal});
+document.querySelector('#mistake-clear').addEventListener('click',()=>{draft.clear();mistakeInput.value='';setError();updateDraft()},{signal});
+mistakeApply.addEventListener('click',()=>{
+  if(!addEnteredNumbers())return;
+  const next=new Set(draft);
+  try{localStorage.setItem(mistakeKey,JSON.stringify([...next].sort((a,b)=>a-b)))}catch{setError('Tarayıcı seçimini kaydedemedi. Depolama ayarlarını kontrol et.');return}
+  marked=next;mistakeEditor.close();switchMistakeMode(marked.size>0);
+},{signal});
+document.querySelector('#mistake-exit').addEventListener('click',()=>switchMistakeMode(false),{signal});
 for(const t of tabs)t.addEventListener('click',()=>{
   active=t.dataset.filter;tabs.forEach(x=>x.setAttribute('aria-pressed',String(x===t)));applyFilters();window.scrollTo({top:0,behavior:'auto'});
 },{signal});
@@ -398,7 +587,7 @@ shuffleButton.addEventListener('click',()=>{selectedPools().forEach(shufflePool)
 resetButton.addEventListener('click',()=>{selectedPools().forEach(restorePool);applyFilters();window.scrollTo({top:0,behavior:'auto'})},{signal});
 document.querySelector('#hide-all').addEventListener('click',()=>{for(const d of details)d.open=false;updateStatus()},{signal});
 document.querySelector('#top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}),{signal});
-applyFilters();
+refreshPoolLabels();applyFilters();
 
 }
 const API_URL="https://fhgbtqgjsiqpeipnbanv.supabase.co", API_KEY="sb_publishable_uA-j9GrLnOolX-AI3usEWQ_F8wfbIYW";
@@ -423,7 +612,7 @@ const courses={
 const bankByCourse=new Map();
 let mountedCourse=null,studyController=null;
 function clearStudy(){
-  studyController?.abort();studyController=null;mountedCourse=null;bankByCourse.clear();$('#bank').replaceChildren();
+  closeMistakeDialogs();studyController?.abort();studyController=null;mountedCourse=null;bankByCourse.clear();$('#bank').replaceChildren();$('#mistake-grid').replaceChildren();$('#mistake-input').value='';$('#mistake-activebar').hidden=true;
 }
 function mountStudy(slug){
   if(mountedCourse===slug)return;
@@ -458,7 +647,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.cont
 mobileLayout.addEventListener('change',()=>closeMenu());
 function showHubRoute(){
   if(hub.hidden)return;
-  closeThemes();
+  closeThemes();closeMistakeDialogs();
   let page=location.hash.slice(1);
   // Keep earlier bookmarks to the renamed lesson working.
   if(page==='dijital-sistemler-1'){page='dijital-sistemler-2';history.replaceState(null,'','#'+page)}
@@ -492,7 +681,7 @@ function lock(note,keep=false){
  clearInterval(monitor); activeLicense=null;
  if(!keep){try{localStorage.removeItem(SESSION_KEY)}catch{}}
  $('#retry-session').hidden=!keep;
- closeThemes();closeMenu();hub.hidden=true;study.hidden=true;clearStudy();gateEl.hidden=false;document.title='Aso Hub';form.reset();setMsg(note);
+ closeThemes();closeMistakeDialogs();closeMenu();hub.hidden=true;study.hidden=true;clearStudy();gateEl.hidden=false;document.title='Aso Hub';form.reset();setMsg(note);
 }
 function lockAndReload(note,keep=false){
  try{sessionStorage.setItem('aso-notice',note)}catch{}
