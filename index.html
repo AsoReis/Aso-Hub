@@ -290,62 +290,131 @@
 @media print{.study-presenter{display:none}}
 
 
-/* Member opening */
-#aso-opening{display:none;position:fixed;inset:0;z-index:2147483647;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;overflow:hidden;color:#eddbb9;background:radial-gradient(ellipse at 50% 46%,#123445 0%,#061723 37%,#02070e 77%,#010408)}
+/* Altın İmza — member-only opening, 3 seconds */
+#aso-opening{display:none;position:fixed;inset:0;z-index:2147483647;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;overflow:hidden;color:#e3c48e;background:#03070d}
 #aso-opening[open]{display:grid;place-items:center}
-#aso-opening::backdrop{background:#02070e}
-#aso-opening .seal{width:min(86vw,72vh,550px);aspect-ratio:1;position:relative;isolation:isolate;animation:ahRise 5s both}
-#aso-opening .seal svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
-#aso-opening .orbit{stroke-dasharray:1;stroke-dashoffset:1;animation:ahDraw 2s .2s cubic-bezier(.25,.7,.25,1) forwards}
-#aso-opening .stars{animation:ahDrift 5s both}
-#aso-opening .insignia{width:36%;position:absolute;left:32%;top:32%;mix-blend-mode:screen;animation:ahGold 5s both}
-#aso-opening .insignia img{width:100%;display:block;filter:url(#ahCut)}
-#aso-opening .signature{position:absolute;inset:60% 0 auto;text-align:center;font:normal clamp(16px,min(5.3vw,4.4vh),32px)/1.2 Georgia,serif;letter-spacing:.25em;text-indent:.25em;animation:ahName 5s both}
-#aso-opening .signature small{display:block;font:500 .35em system-ui;letter-spacing:.55em;text-indent:.55em;margin-top:3%;color:#bcdae4}
-#aso-opening button{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:max(22px,env(safe-area-inset-right));font:14px system-ui;color:#d5dfe4;border:1px solid #ffffff36;background:#0c1924;border-radius:30px;padding:10px 20px}
-@keyframes ahRise{0%{opacity:0;transform:scale(.84)}17%,86%{opacity:1}100%{opacity:0;transform:scale(1.06)}}
-@keyframes ahDraw{to{stroke-dashoffset:0}}
-@keyframes ahDrift{from{transform:translateY(30px);opacity:0}40%,76%{opacity:.75}to{transform:translateY(-26px);opacity:0}}
-@keyframes ahGold{0%,10%{opacity:0;transform:translateY(9%);filter:blur(8px)}35%,70%,100%{opacity:1;transform:none;filter:brightness(1)}50%{filter:brightness(1.38) drop-shadow(0 0 14px #ebc78855)}}
-@keyframes ahName{0%,32%{opacity:0;transform:translateY(12px)}54%,100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#aso-opening *{animation:none!important}#aso-opening .orbit{stroke-dashoffset:0}}
+#aso-opening::backdrop{background:#03070d}
+#aso-opening canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#aso-opening canvas[hidden],#aso-opening .intro-fallback[hidden]{display:none!important}
+#aso-opening .intro-fallback{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#182b34 0%,#0b1722 38%,#03070d 80%);animation:signatureFade 3s both}
+#aso-opening .intro-fallback-mark{position:absolute;top:47%;left:50%;width:min(48vw,40.3vh,435px);transform:translate(-50%,-50%);mix-blend-mode:screen;animation:signatureReveal 3s both}
+#aso-opening .intro-fallback-mark img{width:100%;display:block}
+#aso-opening .intro-fallback-caption{position:absolute;left:50%;top:calc(47% + min(22vw,18.7vh));transform:translateX(-50%);white-space:nowrap;font:400 clamp(15px,min(4.8vw,4.07vh),44px)/1.15 HubDisplay,Georgia,serif;letter-spacing:.2em;text-indent:.2em;animation:signatureName 3s both}
+#aso-opening .intro-fallback-caption::before,#aso-opening .intro-fallback-caption::after{content:"";position:absolute;top:50%;width:min(24vw,24vh);height:1px;background:linear-gradient(to right,transparent,#dfba7ca1)}
+#aso-opening .intro-fallback-caption::before{right:calc(100% + .42em)}
+#aso-opening .intro-fallback-caption::after{left:calc(100% + .42em);transform:scaleX(-1)}
+#aso-opening button{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));font:14px system-ui;color:#d5dfe4;border:1px solid #ffffff36;background:#0c1924d9;border-radius:30px;padding:9px 18px;z-index:1}
+@keyframes signatureFade{0%{opacity:0}8%,90%{opacity:1}100%{opacity:0}}
+@keyframes signatureReveal{0%,7%{opacity:0;transform:translate(-50%,-50%) scale(1.045)}38%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes signatureName{0%,34%{opacity:0}58%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#aso-opening .intro-fallback,#aso-opening .intro-fallback-mark,#aso-opening .intro-fallback-caption{animation:none}}
 </style></head><body>
 <dialog id="aso-opening" aria-label="Aso Hub açılışı">
-<div class="seal" aria-hidden="true">
-<svg viewBox="0 0 500 500" fill="none">
-<defs><filter id="ahCut" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 2 0 0 0 -.16"/></filter><linearGradient id="ahMetal" x2="1" y2=".65"><stop stop-color="#9c793e"/><stop offset=".32" stop-color="#ffe8b9"/><stop offset=".62" stop-color="#537c89"/><stop offset="1" stop-color="#eac78a"/></linearGradient></defs>
-<g class="stars" fill="#ffe1a2"><circle cx="-80" cy="-20" r="0.4" opacity="0.2"/><circle cx="113" cy="117" r="0.8500000000000001" opacity="0.32"/><circle cx="306" cy="254" r="1.3" opacity="0.44"/><circle cx="499" cy="391" r="0.4" opacity="0.56"/><circle cx="32" cy="-12" r="0.8500000000000001" opacity="0.6799999999999999"/><circle cx="225" cy="125" r="1.3" opacity="0.8"/><circle cx="418" cy="262" r="0.4" opacity="0.2"/><circle cx="-49" cy="399" r="0.8500000000000001" opacity="0.32"/><circle cx="144" cy="-4" r="1.3" opacity="0.44"/><circle cx="337" cy="133" r="0.4" opacity="0.56"/><circle cx="530" cy="270" r="0.8500000000000001" opacity="0.6799999999999999"/><circle cx="63" cy="407" r="1.3" opacity="0.8"/><circle cx="256" cy="4" r="0.4" opacity="0.2"/><circle cx="449" cy="141" r="0.8500000000000001" opacity="0.32"/><circle cx="-18" cy="278" r="1.3" opacity="0.44"/><circle cx="175" cy="415" r="0.4" opacity="0.56"/><circle cx="368" cy="12" r="0.8500000000000001" opacity="0.6799999999999999"/><circle cx="561" cy="149" r="1.3" opacity="0.8"/><circle cx="94" cy="286" r="0.4" opacity="0.2"/><circle cx="287" cy="423" r="0.8500000000000001" opacity="0.32"/><circle cx="480" cy="20" r="1.3" opacity="0.44"/><circle cx="13" cy="157" r="0.4" opacity="0.56"/><circle cx="206" cy="294" r="0.8500000000000001" opacity="0.6799999999999999"/><circle cx="399" cy="431" r="1.3" opacity="0.8"/><circle cx="-68" cy="28" r="0.4" opacity="0.2"/><circle cx="125" cy="165" r="0.8500000000000001" opacity="0.32"/><circle cx="318" cy="302" r="1.3" opacity="0.44"/><circle cx="511" cy="439" r="0.4" opacity="0.56"/><circle cx="44" cy="36" r="0.8500000000000001" opacity="0.6799999999999999"/><circle cx="237" cy="173" r="1.3" opacity="0.8"/><circle cx="430" cy="310" r="0.4" opacity="0.2"/><circle cx="-37" cy="447" r="0.8500000000000001" opacity="0.32"/><circle cx="156" cy="44" r="1.3" opacity="0.44"/><circle cx="349" cy="181" r="0.4" opacity="0.56"/><circle cx="542" cy="318" r="0.8500000000000001" opacity="0.6799999999999999"/><circle cx="75" cy="455" r="1.3" opacity="0.8"/><circle cx="268" cy="52" r="0.4" opacity="0.2"/><circle cx="461" cy="189" r="0.8500000000000001" opacity="0.32"/><circle cx="-6" cy="326" r="1.3" opacity="0.44"/><circle cx="187" cy="463" r="0.4" opacity="0.56"/><circle cx="380" cy="60" r="0.8500000000000001" opacity="0.6799999999999999"/><circle cx="573" cy="197" r="1.3" opacity="0.8"/><circle cx="106" cy="334" r="0.4" opacity="0.2"/><circle cx="299" cy="471" r="0.8500000000000001" opacity="0.32"/><circle cx="492" cy="68" r="1.3" opacity="0.44"/><circle cx="25" cy="205" r="0.4" opacity="0.56"/><circle cx="218" cy="342" r="0.8500000000000001" opacity="0.6799999999999999"/><circle cx="411" cy="479" r="1.3" opacity="0.8"/></g>
-<g stroke="url(#ahMetal)" stroke-width="1">
-<circle class="orbit" cx="250" cy="250" r="191" pathLength="1" transform="rotate(-90 250 250)"/>
-<circle class="orbit" cx="250" cy="250" r="198" pathLength="1" opacity=".45" transform="translate(500 0) scale(-1 1) rotate(-90 250 250)"/>
-<circle cx="250" cy="250" r="181" stroke-dasharray="1 8.48" stroke-width="3" opacity=".45"/>
-<path d="M0 250h87m326 0h87M250 30v48m0 344v48"/>
-</g>
-<path fill="#f3d9a6" d="M250 48l5 11-5 11-5-11zM250 430l5 11-5 11-5-11zM48 250l11-5 11 5-11 5zM430 250l11-5 11 5-11 5z"/>
-</svg>
-<div class="insignia"><img src="assets/ah-logo.webp" alt=""></div>
-<div class="signature">ASO HUB<small>SUNAR</small></div>
-</div><button type="button">Atla</button></dialog>
+<canvas aria-hidden="true" hidden></canvas>
+<div class="intro-fallback" aria-hidden="true"><div class="intro-fallback-mark"><img src="assets/ah-logo.webp" alt=""></div><span class="intro-fallback-caption">ASO HUB</span></div>
+<button type="button" aria-label="Açılış animasyonunu atla">Atla</button>
+</dialog>
 <script>
+/* Draw the chosen Altın İmza preview at the actual viewport resolution. No video/autoplay dependency. */
+let stopMemberIntro=null;
 function playMemberIntro(){
  return new Promise(resolve=>{
-  const el=document.getElementById('aso-opening');
-  let timer;
-  function done(){
-   clearTimeout(timer);
-   el.removeEventListener('cancel',done);
-   el.querySelector('button').onclick=null;
-   if(el.open && el.close)el.close();
-   el.removeAttribute('open');
-   resolve();
+  const el=document.getElementById('aso-opening'),canvas=el.querySelector('canvas'),fallback=el.querySelector('.intro-fallback'),skip=el.querySelector('button');
+  const duration=3000;let timer=0,frame=0,finished=false;
+  function done(event){
+   if(event&&event.type==='cancel')event.preventDefault();
+   if(finished)return;finished=true;
+   clearTimeout(timer);cancelAnimationFrame(frame);el.removeEventListener('cancel',done);skip.onclick=null;
+   if(el.open&&typeof el.close==='function')el.close();el.removeAttribute('open');
+   stopMemberIntro=null;resolve();
   }
-  el.querySelector('button').onclick=done;
-  el.addEventListener('cancel',done);
-  try{el.showModal()}catch{el.setAttribute('open','')}
-  timer=setTimeout(done,5000);
+  stopMemberIntro=done;skip.onclick=done;el.addEventListener('cancel',done);
+  fallback.hidden=false;canvas.hidden=true;
+  let start=0;
+  function begin(){
+   if(start)return;
+   try{el.showModal()}catch{el.setAttribute('open','')}
+   document.getElementById('gate').hidden=true;
+   start=performance.now();timer=setTimeout(done,duration);
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){begin();return}
+  try{
+   const x=canvas.getContext('2d',{alpha:false});
+   const src=fallback.querySelector('img');
+   if(!x||!src.complete||!src.naturalWidth){begin();return}
+   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+   const sm=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+   const ease=t=>1-Math.pow(1-clamp(t),3);
+   const rgba=(r,g,b,a)=>'rgba('+r+','+g+','+b+','+clamp(a)+')';
+   const gold=a=>rgba(226,189,129,a);
+   const logo=document.createElement('canvas');logo.width=src.naturalWidth;logo.height=src.naturalHeight;
+   const q=logo.getContext('2d');q.drawImage(src,0,0);
+   // Remove only the navy matte while retaining the existing AH monogram and its gold texture.
+   const pixels=q.getImageData(0,0,logo.width,logo.height),p=pixels.data;
+   for(let i=0;i<p.length;i+=4){
+    const r=p[i],g=p[i+1],b=p[i+2];let a=clamp((r-23)/140);
+    if(r<g*.91||r<b*.9)a=0;
+    p[i+3]=Math.round(255*a);
+    if(a>0){p[i]=Math.min(255,Math.round(r/a));p[i+1]=Math.min(236,Math.round(g/a));p[i+2]=Math.min(200,Math.round(b/a))}
+   }
+   q.putImageData(pixels,0,0);
+   const glint=document.createElement('canvas');glint.width=870;glint.height=Math.round(glint.width*logo.height/logo.width);const gx=glint.getContext('2d');
+   let seed=9871;const rnd=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+   const stars=Array.from({length:95},()=>({x:rnd(),y:rnd(),z:rnd(),phase:rnd()*6.28,r:rnd()*1.35+.35}));
+   let W,H,CX,CY,scale,dpr,lastW=0,lastH=0;
+   function resize(){
+    const w=el.clientWidth||innerWidth,h=el.clientHeight||innerHeight;
+    if(w===lastW&&h===lastH)return;lastW=w;lastH=h;
+    // Render at native density on phones/tablets, with a memory cap for very large screens.
+    dpr=Math.min(devicePixelRatio||1,3,Math.sqrt(7000000/(w*h)));
+    canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
+    scale=Math.min(w/900,h/1080);W=w/scale;H=h/scale;CX=W/2;CY=H*.47037;
+   }
+   function radial(cx,cy,r,stops){const g=x.createRadialGradient(cx,cy,0,cx,cy,r);for(const [s,color]of stops)g.addColorStop(s,color);return g}
+   function line(ax,ay,bx,by,style,width=1){x.strokeStyle=style;x.lineWidth=width;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke()}
+   function glow(cx,cy,rx,ry,a,color=[220,180,111]){
+    if(a<.002)return;x.save();x.translate(cx,cy);x.scale(rx,ry);
+    x.fillStyle=radial(0,0,1,[[0,rgba(...color,a)],[.13,rgba(...color,a*.55)],[.5,rgba(...color,a*.15)],[1,rgba(...color,0)]]);
+    x.fillRect(-1,-1,2,2);x.restore();
+   }
+   function diamond(cx,cy,r,a){x.save();x.translate(cx,cy);x.rotate(Math.PI/4);x.strokeStyle=gold(a);x.lineWidth=1.5;x.strokeRect(-r/2,-r/2,r,r);x.fillStyle=gold(a*.24);x.fillRect(-r/3,-r/3,r*2/3,r*2/3);x.restore()}
+   function draw(t){
+    resize();x.setTransform(dpr*scale,0,0,dpr*scale,0,0);x.globalAlpha=1;
+    x.fillStyle='#03070d';x.fillRect(0,0,W,H);
+    x.fillStyle=radial(CX,CY,1060,[[0,'#102431'],[.4,'#0b1722'],[.83,'#040b12'],[1,'#02050a']]);x.fillRect(0,0,W,H);
+    for(const s of stars){const a=(.04+.14*s.z)*(.5+.5*Math.sin(t*.7+s.phase))*sm(0,.7,t);x.fillStyle=gold(a*.7);x.beginPath();x.arc(s.x*W,(s.y*H-t*(5+s.z*6)+H)%H,s.r,0,Math.PI*2);x.fill()}
+    x.fillStyle=radial(CX,CY,Math.max(1120,H*.58),[[0,'rgba(0,0,0,0)'],[.52,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.44)']]);x.fillRect(0,0,W,H);
+    const a=sm(.23,1.13,t),sweep=sm(.35,1.62,t),ww=1200*sm(.08,.68,t),beam=Math.sin(Math.PI*sm(.08,1.7,t));
+    glow(CX,CY,720,380,.145*a,[150,112,64]);glow(CX-470+940*sweep,CY+8,480,130,.13*beam);
+    const beamGradient=x.createLinearGradient(CX-ww/2,CY,CX+ww/2,CY);beamGradient.addColorStop(0,gold(0));beamGradient.addColorStop(.5,gold(.65*beam));beamGradient.addColorStop(1,gold(0));line(CX-ww/2,CY+1,CX+ww/2,CY+1,beamGradient,2);
+    const w=435*(1.045-.045*ease(t/1.5)),h=w*logo.height/logo.width,px=CX-w/2,py=CY-h/2;
+    x.save();x.globalAlpha=a;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.shadowColor='rgba(230,180,105,.23)';x.shadowBlur=31*scale*dpr;x.drawImage(logo,px,py,w,h);x.shadowBlur=0;
+    const shine=sm(.65,1.7,t);
+    if(shine>0&&shine<1){
+     const bw=glint.width,bh=glint.height,loc=(-.8+2.6*shine)*bw;
+     gx.globalCompositeOperation='source-over';gx.clearRect(0,0,bw,bh);gx.drawImage(logo,0,0,bw,bh);gx.globalCompositeOperation='source-in';
+     const g=gx.createLinearGradient(loc-bw*.2,0,loc+bw*.2,bh*.4);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.44,'rgba(255,239,203,0)');g.addColorStop(.5,'rgba(255,253,238,.95)');g.addColorStop(.57,'rgba(255,229,170,.42)');g.addColorStop(1,'rgba(255,255,255,0)');gx.fillStyle=g;gx.fillRect(0,0,bw,bh);x.globalCompositeOperation='screen';x.drawImage(glint,px,py,w,h);
+    }
+    x.restore();
+    x.font='44px HubDisplay, Georgia, serif';x.textBaseline='alphabetic';
+    const chars=[...'ASO HUB'],spacing=9,widths=chars.map(z=>x.measureText(z).width),tw=widths.reduce((sum,v)=>sum+v,0)+spacing*(chars.length-1);
+    x.save();x.globalAlpha=sm(1.02,1.72,t);x.fillStyle='#e3c48e';let at=CX-tw/2;chars.forEach((ch,i)=>{x.fillText(ch,at,CY+202);at+=widths[i]+spacing});x.restore();
+    const bp=sm(.95,1.9,t),width=385*bp,inset=Math.max(126,tw/2+12),by=CY+192,opacity=sm(1,1.85,t);
+    const grad=x.createLinearGradient(CX-width,by,CX+width,by);grad.addColorStop(0,gold(0));grad.addColorStop(.24,gold(opacity*.52));grad.addColorStop(.5,gold(opacity*.68));grad.addColorStop(.76,gold(opacity*.52));grad.addColorStop(1,gold(0));
+    if(width>inset+14){line(CX-width,by,CX-inset,by,grad,1.5);line(CX+inset,by,CX+width,by,grad,1.5);diamond(CX-inset-11,by,7,opacity*bp);diamond(CX+inset+11,by,7,opacity*bp)}
+    const shade=1-(1-sm(2.7,3,t))*sm(0,.22,t);if(shade>.001){x.fillStyle='rgba(0,0,0,'+shade+')';x.fillRect(0,0,W,H)}
+   }
+   draw(0);canvas.hidden=false;fallback.hidden=true;begin();let last=-1;
+   function tick(now){
+    if(finished)return;const t=(now-start)/1000;if(t>=3){done();return}
+    try{if(t-last>=1/30){draw(t);last=t}frame=requestAnimationFrame(tick)}catch{canvas.hidden=true;fallback.hidden=false}
+   }
+   frame=requestAnimationFrame(tick);
+  }catch{canvas.hidden=true;fallback.hidden=false;begin()}
  });
 }
-</script><section class="gate" id="gate"><div class="gate-card"><div class="gate-mark" aria-hidden="true"><img src="assets/ah-logo.webp" alt=""></div><h1>Aso Hub</h1><p class="gate-intro">Aso Hub'a hoş geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız.</p><form id="license-form"><label for="license-code">Kişisel erişim anahtarınız</label><input id="license-code" name="license" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Erişim anahtarınızı girin" maxlength="40"><button id="license-submit" class="gate-primary" type="submit">Sisteme giriş yap</button><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p></form><button id="retry-session" type="button" class="gate-primary" hidden>Oturumu tekrar kontrol et</button><div class="gate-bottom">İlk girişte kodunuz bu tarayıcıyla eşleşir.<br><a href="admin.html">Yönetici paneli</a></div></div></section><div id="hub" class="hub" hidden>
+</script>
+<section class="gate" id="gate"><div class="gate-card"><div class="gate-mark" aria-hidden="true"><img src="assets/ah-logo.webp" alt=""></div><h1>Aso Hub</h1><p class="gate-intro">Aso Hub'a hoş geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız.</p><form id="license-form"><label for="license-code">Kişisel erişim anahtarınız</label><input id="license-code" name="license" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Erişim anahtarınızı girin" maxlength="40"><button id="license-submit" class="gate-primary" type="submit">Sisteme giriş yap</button><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p></form><button id="retry-session" type="button" class="gate-primary" hidden>Oturumu tekrar kontrol et</button><div class="gate-bottom">İlk girişte kodunuz bu tarayıcıyla eşleşir.<br><a href="admin.html">Yönetici paneli</a></div></div></section><div id="hub" class="hub" hidden>
 <div class="hub-mobilebar"><button id="hub-menu" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="hub-rail"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button><img class="hub-logo" src="assets/ah-logo.webp" alt="Aso Hub" width="127" height="81"><span></span></div>
 <button class="hub-backdrop" id="hub-backdrop" type="button" aria-label="Menüyü kapat" hidden></button>
 <aside id="hub-rail" class="hub-rail" aria-label="Aso Hub menüsü"><img class="hub-logo" src="assets/ah-logo.webp" alt="Aso Hub" width="127" height="81"><nav class="hub-nav" aria-label="Ana menü"><a id="nav-home" href="#anasayfa" aria-current="page"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10" /></svg><span>Ana Sayfa</span></a><a id="nav-courses" href="#derslerim"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5-10-5Zm4 2v6c3 3 9 3 12 0v-6M22 8v7" /></svg><span>Derslerim</span></a></nav><div class="hub-rail-bottom"><button class="hub-exit" id="logout" type="button"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5" /></svg><span>Çıkış yap</span></button></div></aside>
@@ -746,6 +815,7 @@ function getDevice(){
 }
 function lock(note,keep=false){
  clearInterval(monitor); activeLicense=null;
+ if(stopMemberIntro)stopMemberIntro();
  if(!keep){try{localStorage.removeItem(SESSION_KEY)}catch{}}
  $('#retry-session').hidden=!keep;
  closeThemes();closeMistakeDialogs();closeMenu();hub.hidden=true;study.hidden=true;clearStudy();gateEl.hidden=false;document.title='Aso Hub';form.reset();setMsg(note);
@@ -774,7 +844,6 @@ async function loadStudy(id,device){
  $('#aviation-course-card').hidden=!bankByCourse.has('havacilik-kurallari-1');
  $('#member-name').textContent='Oturum: '+data.label;
  activeLicense={id,device};localStorage.setItem(SESSION_KEY,id);
- gateEl.hidden=true;
  const entering=activeLicense;
  await playMemberIntro();
  if(activeLicense!==entering)return {ok:false,reason:'paused'};
