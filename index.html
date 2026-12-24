@@ -289,7 +289,76 @@
 @media(max-width:600px){.study-presenter{gap:9px;padding:5px 12px 5px 7px;margin-bottom:10px}.study-presenter img{width:58px}.study-presenter span{padding-left:9px;font-size:1.4rem}}
 @media print{.study-presenter{display:none}}
 
-</style></head><body><section class="gate" id="gate"><div class="gate-card"><div class="gate-mark" aria-hidden="true"><img src="assets/ah-logo.webp" alt=""></div><h1>Aso Hub</h1><p class="gate-intro">Aso Hub'a hoş geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız.</p><form id="license-form"><label for="license-code">Kişisel erişim anahtarınız</label><input id="license-code" name="license" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Erişim anahtarınızı girin" maxlength="40"><button id="license-submit" class="gate-primary" type="submit">Sisteme giriş yap</button><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p></form><button id="retry-session" type="button" class="gate-primary" hidden>Oturumu tekrar kontrol et</button><div class="gate-bottom">İlk girişte kodunuz bu tarayıcıyla eşleşir.<br><a href="admin.html">Yönetici paneli</a></div></div></section><div id="hub" class="hub" hidden>
+
+/* Aso Hub — independent, resolution-free opening animation */
+#aso-opening{display:none;position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;overflow:hidden;background:#030405;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#aso-opening[open]{display:grid;place-items:center}
+#aso-opening::backdrop{background:#030405}
+#aso-opening .opening-stage{width:min(88vw,640px);display:grid;place-items:center;isolation:isolate}
+#aso-opening .opening-art{width:100%;height:auto;max-height:68vh;overflow:visible}
+#aso-opening .opening-rec{transform-box:fill-box;transform-origin:center;animation:aso-rec 3.3s both}
+#aso-opening .opening-laptop{transform-box:fill-box;transform-origin:center;animation:aso-laptop 3.3s both}
+#aso-opening .opening-play{transform-box:fill-box;transform-origin:center;animation:aso-play 3.3s both}
+#aso-opening .opening-title{transform-box:fill-box;transform-origin:center;animation:aso-title 3.3s both}
+#aso-opening .opening-caption{animation:aso-caption 3.3s both}
+#aso-opening .opening-progress{transform-origin:left;transform-box:fill-box;animation:aso-progress 3.3s linear both}
+#aso-opening .opening-skip{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));border:1px solid #33383e;border-radius:100px;color:#a9afb6;background:#101215;padding:8px 17px;font-size:13px;line-height:1.5}
+#aso-opening .opening-skip:hover{color:#fff;border-color:#d5a34c}
+#aso-opening.opening-out{animation:aso-out .28s ease-in both}
+@keyframes aso-rec{0%{opacity:0;transform:scale(.86)}5%,18%{opacity:1;transform:scale(1)}24%,100%{opacity:0;transform:scale(.9)}}
+@keyframes aso-laptop{0%,20%{opacity:0;transform:translateY(12px) scale(.9)}28%,40%{opacity:1;transform:translateY(0) scale(1)}46%,100%{opacity:0;transform:scale(.95)}}
+@keyframes aso-play{0%,42%{opacity:0;transform:scale(.78)}49%,58%{opacity:1;transform:scale(1)}64%,100%{opacity:0;transform:scale(1.15)}}
+@keyframes aso-title{0%,57%{opacity:0;transform:translateY(12px) scale(.95)}69%,100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes aso-caption{0%,69%{opacity:0}80%,100%{opacity:1}}
+@keyframes aso-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aso-out{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){#aso-opening *,#aso-opening{animation:none!important}}
+
+</style></head><body>
+<dialog id="aso-opening" aria-label="Aso Hub açılışı">
+  <div class="opening-stage" aria-hidden="true">
+    <svg class="opening-art" viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="opening-gold" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffde98"/><stop offset=".48" stop-color="#e9ac44"/><stop offset="1" stop-color="#a76b25"/></linearGradient>
+      </defs>
+      <g class="opening-rec" fill="#edb351"><circle cx="253" cy="170" r="11"/><text x="276" y="180" font-size="29" font-weight="800" letter-spacing="1.5">REC</text></g>
+      <g class="opening-laptop" fill="none" stroke="url(#opening-gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="239" y="118" width="122" height="81" rx="6"/>
+        <path d="M221 204h158l-15 12H236z"/>
+        <path d="M281 153l19-18 19 18m-19-18v37" stroke-width="7"/>
+      </g>
+      <g class="opening-play" fill="none" stroke="url(#opening-gold)" stroke-width="5"><circle cx="300" cy="170" r="38"/><path d="M290 150l29 20-29 20z" fill="url(#opening-gold)" stroke="none"/></g>
+      <g class="opening-title">
+        <text x="300" y="163" font-size="76" font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="url(#opening-gold)" letter-spacing="-8">AH</text>
+        <path d="M253 175l95-88" stroke="#ffe0a2" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="300" y="224" text-anchor="middle" font-size="48" font-weight="800" fill="#f7f7f7" letter-spacing="-1.5">Aso <tspan fill="#eeb34d">Hub</tspan></text>
+      </g>
+      <g class="opening-caption" text-anchor="middle"><text x="300" y="255" font-size="14" font-weight="600" letter-spacing="6" fill="#d9b87b">SUNAR</text></g>
+      <rect x="244" y="291" width="112" height="2" rx="1" fill="#29251e"/>
+      <rect class="opening-progress" x="244" y="291" width="112" height="2" rx="1" fill="#e2ab4f"/>
+    </svg>
+  </div>
+  <button type="button" class="opening-skip" autofocus>Atla</button>
+</dialog>
+<script>
+(function(){
+  const intro=document.getElementById('aso-opening');
+  if(!intro || typeof intro.showModal!=='function' || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  try{if(sessionStorage.getItem('aso-opening-v1'))return;}catch{}
+  let timer,closeTimer,finished=false;
+  function finish(){
+    if(finished)return;finished=true;clearTimeout(timer);clearTimeout(closeTimer);
+    intro.classList.add('opening-out');
+    closeTimer=setTimeout(()=>{if(intro.open)intro.close();},280);
+  }
+  intro.querySelector('.opening-skip').addEventListener('click',finish);
+  intro.addEventListener('cancel',e=>{e.preventDefault();finish()});
+  try{intro.showModal();}catch{return}
+  try{sessionStorage.setItem('aso-opening-v1','1')}catch{}
+  timer=setTimeout(finish,3300);
+})();
+</script>
+<section class="gate" id="gate"><div class="gate-card"><div class="gate-mark" aria-hidden="true"><img src="assets/ah-logo.webp" alt=""></div><h1>Aso Hub</h1><p class="gate-intro">Aso Hub'a hoş geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız.</p><form id="license-form"><label for="license-code">Kişisel erişim anahtarınız</label><input id="license-code" name="license" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Erişim anahtarınızı girin" maxlength="40"><button id="license-submit" class="gate-primary" type="submit">Sisteme giriş yap</button><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p></form><button id="retry-session" type="button" class="gate-primary" hidden>Oturumu tekrar kontrol et</button><div class="gate-bottom">İlk girişte kodunuz bu tarayıcıyla eşleşir.<br><a href="admin.html">Yönetici paneli</a></div></div></section><div id="hub" class="hub" hidden>
 <div class="hub-mobilebar"><button id="hub-menu" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="hub-rail"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button><img class="hub-logo" src="assets/ah-logo.webp" alt="Aso Hub" width="127" height="81"><span></span></div>
 <button class="hub-backdrop" id="hub-backdrop" type="button" aria-label="Menüyü kapat" hidden></button>
 <aside id="hub-rail" class="hub-rail" aria-label="Aso Hub menüsü"><img class="hub-logo" src="assets/ah-logo.webp" alt="Aso Hub" width="127" height="81"><nav class="hub-nav" aria-label="Ana menü"><a id="nav-home" href="#anasayfa" aria-current="page"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10" /></svg><span>Ana Sayfa</span></a><a id="nav-courses" href="#derslerim"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5-10-5Zm4 2v6c3 3 9 3 12 0v-6M22 8v7" /></svg><span>Derslerim</span></a></nav><div class="hub-rail-bottom"><button class="hub-exit" id="logout" type="button"><svg class="hub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5" /></svg><span>Çıkış yap</span></button></div></aside>
