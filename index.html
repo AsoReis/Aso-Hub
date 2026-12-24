@@ -312,7 +312,11 @@
 @keyframes aso-caption{0%,69%{opacity:0}80%,100%{opacity:1}}
 @keyframes aso-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes aso-out{to{opacity:0}}
-@media (prefers-reduced-motion:reduce){#aso-opening *,#aso-opening{animation:none!important}}
+#aso-opening[open]{z-index:2147483647}
+@media (prefers-reduced-motion:reduce){
+  #aso-opening *,#aso-opening{animation:none!important}
+  #aso-opening .opening-rec,#aso-opening .opening-laptop,#aso-opening .opening-play{display:none}
+}
 
 </style></head><body>
 <dialog id="aso-opening" aria-label="Aso Hub açılışı">
@@ -343,19 +347,27 @@
 <script>
 (function(){
   const intro=document.getElementById('aso-opening');
-  if(!intro || typeof intro.showModal!=='function' || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  try{if(sessionStorage.getItem('aso-opening-v1'))return;}catch{}
-  let timer,closeTimer,finished=false;
+  if(!intro)return;
+  const reduced=typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer,closeTimer,finished=false,modal=false;
+  function closeIntro(){
+    if(modal && intro.open && typeof intro.close==='function')intro.close();
+    else intro.removeAttribute('open');
+  }
   function finish(){
-    if(finished)return;finished=true;clearTimeout(timer);clearTimeout(closeTimer);
+    if(finished)return;
+    finished=true;clearTimeout(timer);clearTimeout(closeTimer);
+    if(reduced){closeIntro();return}
     intro.classList.add('opening-out');
-    closeTimer=setTimeout(()=>{if(intro.open)intro.close();},280);
+    closeTimer=setTimeout(closeIntro,280);
   }
   intro.querySelector('.opening-skip').addEventListener('click',finish);
   intro.addEventListener('cancel',e=>{e.preventDefault();finish()});
-  try{intro.showModal();}catch{return}
-  try{sessionStorage.setItem('aso-opening-v1','1')}catch{}
-  timer=setTimeout(finish,3300);
+  // The opening is shown for every actual page load, not on in-page navigation.
+  // Do not use sessionStorage: refreshes and tabs opened from an old tab can inherit it.
+  try{if(typeof intro.showModal==='function'){intro.showModal();modal=true;}}catch{}
+  if(!modal)intro.setAttribute('open','');
+  timer=setTimeout(finish,reduced?1200:3300);
 })();
 </script>
 <section class="gate" id="gate"><div class="gate-card"><div class="gate-mark" aria-hidden="true"><img src="assets/ah-logo.webp" alt=""></div><h1>Aso Hub</h1><p class="gate-intro">Aso Hub'a hoş geldiniz. Sadece seçkin kişiler girebilir. Şanslısınız.</p><form id="license-form"><label for="license-code">Kişisel erişim anahtarınız</label><input id="license-code" name="license" type="password" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Erişim anahtarınızı girin" maxlength="40"><button id="license-submit" class="gate-primary" type="submit">Sisteme giriş yap</button><p id="gate-message" class="gate-message" role="status" aria-live="polite"></p></form><button id="retry-session" type="button" class="gate-primary" hidden>Oturumu tekrar kontrol et</button><div class="gate-bottom">İlk girişte kodunuz bu tarayıcıyla eşleşir.<br><a href="admin.html">Yönetici paneli</a></div></div></section><div id="hub" class="hub" hidden>
