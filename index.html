@@ -294,8 +294,8 @@
 #aso-opening{display:none;position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;padding:0;border:0;background:#02060b;z-index:2147483647}
 #aso-opening[open]{display:grid;place-items:center}
 #aso-opening::backdrop{background:#02060b}
-#aso-opening .gold-stage{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse closest-side at 50% 47%,#192e38 0%,#0b1b28 58%,transparent 140%),radial-gradient(ellipse,#0c1b26,#02060b 85%);animation:goldScene 3s both}
-#aso-opening .gold-art{position:absolute;top:47%;left:50%;width:min(96vw,85vh);width:min(96vw,85dvh);height:auto;transform:translate(-50%,-50%);overflow:visible}
+#aso-opening .gold-stage{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse 55vmin 95vmin at 50% 47%,#192e38 0%,#0b1b28 58%,transparent 140%),radial-gradient(ellipse,#0c1b26,#02060b 85%);animation:goldScene 3s both}
+#aso-opening .gold-art{position:absolute;top:47%;left:50%;width:min(96vw,96vh);width:min(96vw,96dvh);height:auto;aspect-ratio:5/3;transform:translate(-50%,-50%);overflow:visible}
 #aso-opening .gold-mark{transform-origin:315px 203px;animation:goldFocus 3s both}
 #aso-opening .gold-ray{transform-origin:500px 300px;animation:goldRay 1.65s both}
 #aso-opening .gold-trace{stroke-dasharray:524;animation:goldTrace 1.05s .27s linear both}
@@ -330,10 +330,6 @@
 }
 #aso-opening .flare-core{transform-origin:0 0;animation:goldPulse 1.55s .24s both}
 @keyframes goldPulse{0%,100%{transform:scale(.36)}50%{transform:scale(1)}}
-@media(orientation:landscape){
- #aso-opening .gold-art{width:min(96vw,96vh);width:min(96vw,96dvh)}
- #aso-opening .gold-stage{background:radial-gradient(ellipse 55vh 95vh at 50% 47%,#192e38 0%,#0b1b28 58%,transparent 140%),radial-gradient(ellipse,#0c1b26,#02060b 85%)}
-}
 @media(prefers-reduced-motion:reduce){
  #aso-opening .gold-mark,#aso-opening .gold-name,#aso-opening .gold-rules{animation:goldSoft 1.1s both}
  #aso-opening .gold-sweep,#aso-opening .gold-tip{display:none}
